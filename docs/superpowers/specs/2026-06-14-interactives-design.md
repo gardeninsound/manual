@@ -23,10 +23,14 @@ loop, the mural-layering toy) are a later plan; they will reuse this architectur
 2. **Poster-pole core:** a **free-play layering sandbox** — no win state. Tap the
    pole to slap posters up; they overlap and layer over older ones (palimpsest,
    "old messages as backdrop"). Running count + rotating caption.
-3. **Poster art:** **stylized CSS/SVG word-posters** (mandate phrases) in theme
-   colors — self-contained, no dependency on the image pipeline (a later plan).
-4. **Placement:** **tap/click the pole** to slap the selected poster at that
-   height with random rotation + x-jitter; a small tray picks the design.
+3. **Poster content:** the user **types the message** on the poster (short
+   character limit). Preset **starting phrases** ("glad you are here", "look!",
+   "around town", …) seed/suggest the text. The poster is a stylized CSS/SVG riso
+   card whose *visual treatment* (color/type) is auto-assigned so the wall stays
+   varied — self-contained, no image-pipeline dependency.
+4. **Placement:** type a message, then **tap/click the pole** to slap that poster
+   up at the tapped height with random rotation + x-jitter, layered over older
+   ones.
 
 ## Architecture
 
@@ -67,18 +71,27 @@ before/while embedding it in content.
 
 ### Files (`src/interactives/posterPole/`)
 - `PosterPole.tsx` — the React island (presentation + interaction + state).
-- `posters.ts` — the poster design dataset.
+- `posters.ts` — `SUGGESTIONS` (starting phrases) + `TREATMENTS` (visual styles).
+- `message.ts` (+ `.test.ts`) — pure message clamp / postable check.
 - `placement.ts` (+ `.test.ts`) — pure placement math.
+- `treatment.ts` (+ `.test.ts`) — pure visual-treatment selection.
 - `captions.ts` (+ `.test.ts`) — pure rotating-caption logic.
 
 ### Behavior
 - A vertical **pole** (CSS/SVG) centered in a bounded, inline stage (compact;
   responsive; mobile-friendly). The pole has a tap/click hit-area.
-- Tapping the pole adds the **currently selected** poster at the tapped height
-  (`y`), with a random **rotation** (≈ ±8°) and small **x-jitter**, rendered on
-  top of (overlapping) older posters — the palimpsest effect.
-- A small **tray** shows the poster designs; tapping one selects it as current.
-  (Default/first design selected initially.)
+- A **text input** where the user types the poster message, with a **simple
+  character limit** (28 chars) and a visible remaining-character indicator.
+  Empty input → posting is disabled (or a gentle nudge).
+- A row of **suggestion chips** ("glad you are here", "look!", "around town", …);
+  tapping one fills the input with that phrase. The input also starts pre-seeded
+  with one of these so the toy reads clearly on first glance.
+- Tapping the **pole** slaps a poster carrying the **current input text** at the
+  tapped height (`y`), with a random **rotation** (≈ ±8°) and small **x-jitter**,
+  rendered on top of (overlapping) older posters — the palimpsest effect. The
+  input text persists after posting (so you can post again or edit).
+- Each posted poster gets an **auto-assigned visual treatment** (color tone + type
+  style from a small set) so the wall stays varied even with repeated text.
 - A running **counter** ("N posters up") that keeps incrementing.
 - A **rotating caption** beneath/beside the stage, chosen by post count
   (`captionForCount(n)`) from a short list ("proof you exist", "old messages, new
@@ -90,24 +103,40 @@ before/while embedding it in content.
   oldest node is removed from the DOM (the visual stack stays deep enough to read
   as layered), while the counter continues to climb.
 
-### Posters (`posters.ts`)
-~6–8 entries. Each: `{ id: string; text: string; tone: 'accent' | 'accent-2' |
-'ink' | 'ground'; treatment: ... }` rendered as a CSS/SVG card — a phrase in
-display/mono type, theme colors, slight riso offset/overprint, torn/taped edges.
-Phrases drawn from the mandate vocabulary (e.g., "PROOF YOU EXIST", "SKIN IN THE
-GAME", "DON'T BE A BILL", "WHO GIVES YOU THE RIGHT?", "MAKE A DUCK"). Exact
-`treatment` field shape is an implementation detail finalized in the plan; the
-invariant is: ids unique, text non-empty, tone is a valid token role.
+### Posters & suggestions (`posters.ts`)
+The poster *text* is user-typed; this module supplies the supporting data:
+
+- `SUGGESTIONS: string[]` — starting/example phrases used to seed the input and as
+  the suggestion chips: e.g., `"glad you are here"`, `"look!"`, `"around town"`,
+  plus a few more in the same warm/sly voice. Invariant: non-empty, each within
+  the character limit.
+- `TREATMENTS: Treatment[]` — a small set (~4–6) of visual styles a posted poster
+  can take, where `Treatment = { tone: 'accent' | 'accent-2' | 'ink'; font:
+  'display' | 'mono'; ... }` mapping to theme tokens, giving each poster a varied
+  riso card look (color + type + slight offset/overprint, torn/taped edges).
+  Invariant: at least one treatment; tones map to valid token roles.
+
+A posted poster is `{ id: string; text: string; treatment: Treatment; xPct;
+yPct; angleDeg }`. `text` is the (clamped, non-empty) user message; `treatment`
+is auto-assigned at post time (see pure logic).
 
 ### Pure logic (kept out of the component, unit-tested)
-- `placement.ts`: `placePoster(input: { clickYFraction: number; index: number;
-  rng: () => number }): { xPct: number; yPct: number; angleDeg: number }` —
-  computes a clamped position/angle from a tap point and an **injected RNG** (so
-  tests are deterministic; the component passes `Math.random` at runtime).
-  Tested: angle within ±8°, x/y clamped to the pole bounds.
+- `message.ts`: `clampMessage(raw: string, limit = 28): string` — trims and
+  truncates the typed input to the character limit; collapses nothing else
+  (preserve the user's words). `isPostable(text: string): boolean` — true when the
+  clamped message is non-empty. Tested: over-limit truncates to `limit`,
+  whitespace-only → not postable, normal text passes through.
+- `placement.ts`: `placePoster(input: { clickYFraction: number; rng: () =>
+  number }): { xPct: number; yPct: number; angleDeg: number }` — computes a
+  clamped position/angle from a tap point and an **injected RNG** (deterministic
+  tests; the component passes `Math.random` at runtime). Tested: angle within ±8°,
+  x/y clamped to pole bounds.
+- `treatment.ts`: `pickTreatment(rng: () => number): Treatment` (or by index) —
+  selects a visual treatment from `TREATMENTS`. Tested: always returns a member of
+  `TREATMENTS`; covers the range across rng inputs.
 - `captions.ts`: `captionForCount(n: number): string` — pure mapping from post
-  count to a caption (cycles/steps through the list). Tested: known counts →
-  expected captions; never throws for n = 0 or large n.
+  count to a caption. Tested: known counts → expected captions; never throws for
+  n = 0 or large n.
 
 ## Integration
 Add `src/content/manual/02-poster-era.mdx` (the Poster Era; `order: 2`, `era:
@@ -122,13 +151,16 @@ MDX note: the `.mdx` file imports `Interactive.astro` at its top and uses
 `Interactive.astro` (an `.astro` file), which is where Astro processes it.
 
 ## Testing
-- **Vitest (node env)** on pure logic only: `placement` (jitter range + clamping),
+- **Vitest (node env)** on pure logic only: `message` (truncate/postable),
+  `placement` (jitter range + clamping), `treatment` (always valid member),
   `captions` (count → caption), and an invariant test over `posters.ts` +
-  `registry.ts` (unique keys/ids, required fields present, tones valid).
-- **Interactive behavior verified in a real browser** (Playwright): tapping adds a
-  poster at the tap height with rotation; posters layer; tray selection changes the
-  current design; counter increments; reset clears; reduced-motion path renders
-  without animation. Same test split as Plan 1 — no new jsdom/testing-library deps.
+  `registry.ts` (unique keys, suggestions within limit, treatments non-empty/valid
+  tones).
+- **Interactive behavior verified in a real browser** (Playwright): typing a
+  message respects the char limit; a suggestion chip fills the input; tapping the
+  pole adds a poster carrying that text at the tap height with rotation; posters
+  layer; counter increments; reset clears; reduced-motion path renders without
+  animation. Same test split as Plan 1 — no new jsdom/testing-library deps.
 - `npm run check`, `npm test`, `npm run build` all green before completion.
 
 ## Out of scope (later plans)
@@ -139,9 +171,10 @@ MDX note: the `.mdx` file imports `Interactive.astro` at its top and uses
 ## Success criteria
 - `<Interactive name="poster-pole" />` works inside an MDX manual page, hydrating
   only when scrolled into view; an unknown name shows a visible fallback.
-- The poster-pole toy is fun and on-brand: tap to slap layered riso word-posters,
-  tray selection, running count, rotating caption, reset; theme-tokened; reduced
-  motion respected.
+- The poster-pole toy is fun and on-brand: type a message (char-limited) with
+  starting-phrase suggestions, tap the pole to slap it up as a layered riso
+  poster, running count, rotating caption, reset; theme-tokened; reduced motion
+  respected.
 - `/lab/poster-pole/` renders the toy standalone for prototyping.
 - Pure logic is unit-tested; behavior browser-verified; check/test/build green;
   deploys via the existing Pages workflow.
