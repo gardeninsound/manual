@@ -233,18 +233,58 @@ v1 implements rung 1 and structures content so rungs 2–3 are additive.
   tactics/principles/case-studies/theories for activists; near-direct model for
   the `type` taxonomy.
 - **Whole Earth Catalog** — canonical community DIY / "access to tools" aesthetic.
+- **Public Lab** (publiclab.org) — community-driven DIY how-to guides with
+  contributions; functional model for a community manual + future submissions.
+
+**Interactive / explorable:**
 - **Nicky Case explorables** (ncase.me) — whimsical inline interactives that
   carry a message; model for the poster/Bill toys.
 - **Bret Victor, "Explorable Explanations"** + **explorabl.es** — philosophy of
   interactive-in-the-text.
+- **The Pudding** (pudding.cool), **The Public Domain Review** — prose mixed with
+  interaction / editorial layout.
 
-**Aesthetic — official-but-whimsical + zine:**
-- Crap Hound, riso-print zine culture, zine-fold/imposition guides.
-- The Public Domain Review, Pudding.cool — prose mixed with interaction.
+**Aesthetic — propaganda & protest graphics (the "sly smile"):**
+- **Atelier Populaire** (Paris, May '68) — urgent screenprinted protest posters;
+  close historical cousin to street-poster propaganda.
+- **Emory Douglas** (Black Panther Party newspaper) — bold revolutionary graphics.
+- **Gran Fury / ACT UP** ("SILENCE = DEATH") — activist design in public space.
+- **Russian Constructivist agitprop** (Rodchenko, El Lissitzky) — the literal
+  "propaganda" aesthetic, played with a wink.
+- **Shepard Fairey / OBEY** — street propaganda, stencils, public-space takeover;
+  directly parallel to Mike's practice.
+
+**Aesthetic — riso, dither, zine, bureaucratic:**
+- Risograph studios (Risotto, Hato Press, People of Print) — limited-palette
+  overprint look (shared with Bear Island's visual DNA).
+- Crap Hound, punk/cut-and-paste zine culture, zine-fold/imposition guides.
+- Military FM-series field manuals, vintage scouting handbooks, IKEA-style
+  wordless instruction diagrams — for whimsical how-to chrome.
+
+**Functionality, performance & ethos:**
+- **Low-Tech Magazine — solar** (solar.lowtechmagazine.com) — *user-supplied.*
+  **Dithered images** (limited palettes) that are riso-adjacent **and** tiny;
+  static, self-hosted, no trackers, offline-readable; constraints made visible
+  (battery/weather indicators). Philosophically aligned: a manual about community
+  ownership and combating power structures is more honest on low-tech, durable,
+  platform-independent infrastructure — the medium as message. **Adopt dithering
+  as a deliberate visual + performance technique.**
+- **anemone.studio** — *user-supplied.* A JS/canvas-rendered immersive site (could
+  not be introspected as text). *Open question:* capture which aspect resonates
+  (immersive motion / interaction / minimalism) before drawing lessons from it.
+- **Hundred Rabbits** (100r.co) — off-grid, low-power, offline-first tools + a
+  hand-made aesthetic; pairs with Low-Tech Magazine.
+- **Are.na** — community-curated collections/boards; model for the future
+  "submitted photos / collected interpretations" documentation feature.
+- **A map of the sites** — reuse Bear Island's West Seattle map
+  (`src/components/map/`) to show *where* posters/signs/the mural/the church were
+  taken over; high-value for a place-based manual.
 
 **Tooling references:**
 - **Astro Starlight** — docs theme on Astro; reference implementation for
   nav/TOC/search patterns to borrow or extend.
+- **Utopia.fyi** (fluid type/space), **Tufte CSS** (sidenotes/marginalia),
+  **Redaction** (redaction.us), **Fontsource** (self-hosted fonts).
 - **Paged.js** docs; **Electric Zine Maker** — for the print/zine endgame.
 
 ## Success criteria for v1
