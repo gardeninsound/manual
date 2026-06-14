@@ -72,7 +72,6 @@
     "tailwindcss": "^4.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@fontsource/archivo-black": "^5.1.0",
-    "@fontsource/oswald": "^5.1.0",
     "@fontsource/space-mono": "^5.1.0",
     "@fontsource/spectral": "^5.1.0"
   },
@@ -721,8 +720,6 @@ Self-hosts fonts (Fontsource), imports the global stylesheet, and applies the de
 ```astro
 ---
 import '@fontsource/archivo-black';
-import '@fontsource/oswald/500.css';
-import '@fontsource/oswald/700.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import '@fontsource/spectral/400.css';
