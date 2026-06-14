@@ -1,0 +1,35 @@
+---
+// Token-driven reading container. Consumers pass markdown content via <slot/>.
+---
+<div class="prose-body">
+  <slot />
+</div>
+
+<style>
+  .prose-body :global(h2) {
+    font-family: var(--font-display);
+    font-size: var(--text-step-3);
+    line-height: 1.05;
+    margin: 1.6em 0 0.4em;
+  }
+  .prose-body :global(h3) {
+    font-family: var(--font-display);
+    font-size: var(--text-step-1);
+    margin: 1.4em 0 0.3em;
+  }
+  .prose-body :global(p) {
+    margin: 0 0 1em;
+    max-width: 62ch;
+  }
+  .prose-body :global(a) {
+    color: var(--accent-2);
+    text-underline-offset: 2px;
+  }
+  .prose-body :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    margin: 1.2em 0;
+    padding-left: 1em;
+    font-style: italic;
+    color: var(--ink-2);
+  }
+</style>

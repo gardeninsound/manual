@@ -1,0 +1,32 @@
+---
+interface Props {
+  cite?: string;
+}
+const { cite } = Astro.props;
+---
+<figure class="pq">
+  <blockquote><slot /></blockquote>
+  {cite && <figcaption>— {cite}</figcaption>}
+</figure>
+
+<style>
+  .pq {
+    margin: 2rem 0;
+    mix-blend-mode: var(--blend);
+  }
+  .pq blockquote {
+    font-family: var(--font-display);
+    font-size: var(--text-step-2);
+    line-height: 1.05;
+    color: var(--accent);
+    margin: 0;
+  }
+  .pq figcaption {
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-top: 0.5rem;
+  }
+</style>
