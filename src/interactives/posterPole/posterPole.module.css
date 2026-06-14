@@ -1,0 +1,75 @@
+.stage {
+  background: var(--ground);
+  border: 2px solid var(--ink);
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+.controls { display: grid; gap: 0.6rem; }
+.field { display: flex; align-items: center; gap: 0.5rem; }
+.label {
+  font-size: var(--text-step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+.input {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: var(--text-step-0);
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--ink);
+  background: var(--ground);
+  color: var(--ink);
+}
+.counter { font-size: var(--text-step--1); color: var(--ink-2); min-width: 2ch; text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-step--1);
+  text-transform: lowercase;
+  border: 1px solid var(--ink-2);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.poleWrap { display: flex; justify-content: center; }
+.pole {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 420px;
+  cursor: crosshair;
+  isolation: isolate;
+  background: linear-gradient(var(--ink-2), var(--ink-2)) center / 14px 100% no-repeat;
+}
+.pole:focus-visible { outline: 3px solid var(--accent); }
+.posterAnchor { position: absolute; transform: translate(-50%, -50%); }
+.poster {
+  padding: 0.45rem 0.65rem;
+  max-width: 160px;
+  font-size: var(--text-step-0);
+  line-height: 1.05;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  mix-blend-mode: var(--blend);
+  word-break: break-word;
+}
+.footer { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.count { font-weight: 700; }
+.caption { color: var(--ink-2); font-style: italic; flex: 1; min-width: 12ch; }
+.reset {
+  font-family: var(--font-mono);
+  font-size: var(--text-step--1);
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+.reset:hover { background: var(--ink); color: var(--ground); }
