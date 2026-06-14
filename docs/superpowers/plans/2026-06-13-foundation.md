@@ -87,7 +87,7 @@
 
 - [ ] **Step 2: Create `astro.config.mjs`**
 
-Adjust `site` later if a custom domain is used. `base` must match the GitHub repo name (`propaganda-manual`).
+Adjust `site` later if a custom domain is used. `base` must match the GitHub repo name (`bearisland-manual`).
 
 ```js
 import { defineConfig } from 'astro/config';
@@ -97,7 +97,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://vlandham.github.io',
-  base: '/propaganda-manual/',
+  base: '/bearisland-manual/',
   integrations: [react(), mdx()],
   vite: { plugins: [tailwindcss()] },
 });
@@ -768,7 +768,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 - [ ] **Step 3: Verify it renders with theme tokens applied**
 
-Run: `npm run dev` then open `http://localhost:4321/propaganda-manual/`.
+Run: `npm run dev` then open `http://localhost:4321/bearisland-manual/`.
 Expected: heading in a heavy display face colored red (`--accent` = `#e4002b`); the mono line in muted gray. Confirm `<html>` carries the `--accent` etc. inline style (devtools). Stop the dev server.
 
 - [ ] **Step 4: Commit**
@@ -1128,8 +1128,8 @@ const { Content } = await render(entry);
 - [ ] **Step 2: Verify both pages render and navigation works**
 
 Run: `npm run dev`. Visit:
-- `http://localhost:4321/propaganda-manual/01-mandate/`
-- `http://localhost:4321/propaganda-manual/04-dealing-with-bills/`
+- `http://localhost:4321/bearisland-manual/01-mandate/`
+- `http://localhost:4321/bearisland-manual/04-dealing-with-bills/`
 
 Expected: each renders its markdown inside the article; the TOC lists both in `order`; the current page is highlighted; prev/next links move between pages. The "Don't Be a Bill" page shows the poster-era palette. Stop the server.
 
@@ -1229,7 +1229,7 @@ const base = import.meta.env.BASE_URL;
 
 - [ ] **Step 2: Verify the landing page**
 
-Run: `npm run dev`, open `http://localhost:4321/propaganda-manual/`.
+Run: `npm run dev`, open `http://localhost:4321/bearisland-manual/`.
 Expected: title in red display type, a form-number kicker, and a contents list ordered by `order` linking to each page. Stop the server.
 
 - [ ] **Step 3: Commit**
@@ -1303,7 +1303,7 @@ import '../styles/print.css';
 
 - [ ] **Step 3: Verify print output**
 
-Run: `npm run dev`, open `http://localhost:4321/propaganda-manual/04-dealing-with-bills/`, open the browser print preview (Cmd-P).
+Run: `npm run dev`, open `http://localhost:4321/bearisland-manual/04-dealing-with-bills/`, open the browser print preview (Cmd-P).
 Expected: only the article prints (no TOC, no prev/next, no print button); black-on-white; headings don't split awkwardly. Stop the server.
 
 - [ ] **Step 4: Commit**
@@ -1383,7 +1383,7 @@ GitHub Pages. Design: `docs/superpowers/specs/`. Plans: `docs/superpowers/plans/
 ## Develop
 ```bash
 npm install
-npm run dev      # http://localhost:4321/propaganda-manual/
+npm run dev      # http://localhost:4321/bearisland-manual/
 npm test         # unit tests (pure logic)
 npm run check    # astro check + tsc --noEmit
 npm run build    # static build to dist/
@@ -1400,7 +1400,7 @@ by editing tokens — never hardcode color/font in components.
 
 ## Deploy
 Push to `main` → GitHub Pages via `.github/workflows/deploy.yml`. `base` in
-`astro.config.mjs` must match the repo name (`/propaganda-manual/`). Enable Pages
+`astro.config.mjs` must match the repo name (`/bearisland-manual/`). Enable Pages
 with Source = "GitHub Actions".
 ```
 

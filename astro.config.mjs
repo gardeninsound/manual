@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://vlandham.github.io',
-  base: '/propaganda-manual/',
+  base: '/bearisland-manual/',
   integrations: [react(), mdx()],
   vite: { plugins: [tailwindcss()] },
 });

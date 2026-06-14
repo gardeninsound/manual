@@ -49,7 +49,7 @@ shell.
 5. **Interactives:** several from the start (three flagship toys + a reusable slot
    pattern).
 6. **Deploy:** GitHub Pages via Actions, static output.
-7. **Repo:** new separate repository (`propaganda-manual`); commits authored by
+7. **Repo:** new separate repository (`bearisland-manual` (GitHub repo slug; npm package name stays `propaganda-manual`)); commits authored by
    `vlandham`.
 8. **Visual direction:** through-line is *"an official document being defaced"* —
    bureaucratic chrome underneath, riso poster takeover on top (mirrors painting
@@ -258,7 +258,7 @@ v1 implements rung 1 and structures content so rungs 2–3 are additive.
 
 ## Repo & deploy
 
-- New separate repository `propaganda-manual`. Commits authored by `vlandham`
+- New separate repository `bearisland-manual` (GitHub repo slug; npm package name stays `propaganda-manual`). Commits authored by `vlandham`
   (`git config user.name "vlandham"`; email currently
   `vlandham@users.noreply.github.com` — adjust if a different address is wanted).
 - Lift from Bear Island as a starting kit: `theme/`, `process-images.mjs`, the

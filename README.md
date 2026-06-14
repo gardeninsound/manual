@@ -10,7 +10,7 @@ GitHub Pages. Design: `docs/superpowers/specs/`. Plans: `docs/superpowers/plans/
 ## Develop
 ```bash
 npm install
-npm run dev      # http://localhost:4321/propaganda-manual/
+npm run dev      # http://localhost:4321/bearisland-manual/
 npm test         # unit tests (pure logic)
 npm run check    # astro check + tsc --noEmit
 npm run build    # static build to dist/
@@ -27,5 +27,5 @@ by editing tokens — never hardcode color/font in components.
 
 ## Deploy
 Push to `main` → GitHub Pages via `.github/workflows/deploy.yml`. `base` in
-`astro.config.mjs` must match the repo name (`/propaganda-manual/`). Enable Pages
+`astro.config.mjs` must match the repo name (`/bearisland-manual/`). Enable Pages
 with Source = "GitHub Actions".
