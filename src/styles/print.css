@@ -1,0 +1,41 @@
+@media print {
+  /* Hide app chrome; print the article only. */
+  .rail,
+  .toc,
+  .prevnext,
+  .print-btn {
+    display: none !important;
+  }
+
+  .page-grid {
+    display: block !important;
+    /* !important needed to beat Astro's scoped-style specificity on these */
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  .article-head h1 {
+    font-size: 28pt;
+    color: #000 !important;
+  }
+
+  /* Avoid splitting headings and quotes across pages. */
+  h1, h2, h3 { break-after: avoid; }
+  blockquote, figure { break-inside: avoid; }
+
+  @page {
+    margin: 2cm;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

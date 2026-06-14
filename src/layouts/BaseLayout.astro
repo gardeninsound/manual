@@ -1,0 +1,29 @@
+---
+import '@fontsource/archivo-black';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/600.css';
+import '../styles/global.css';
+import '../styles/print.css';
+import { cssVars } from '../theme/cssVars';
+import { themeVars, DEFAULT_THEME } from '../theme/themes';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'A manual for public propaganda.' } = Astro.props;
+const rootStyle = cssVars(themeVars(DEFAULT_THEME));
+---
+<html lang="en" style={rootStyle}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

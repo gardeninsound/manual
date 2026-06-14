@@ -72,9 +72,8 @@
     "tailwindcss": "^4.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@fontsource/archivo-black": "^5.1.0",
-    "@fontsource/oswald": "^5.1.0",
     "@fontsource/space-mono": "^5.1.0",
-    "@fontsource-variable/spectral": "^5.1.0"
+    "@fontsource/spectral": "^5.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
@@ -110,7 +109,7 @@ export default defineConfig({
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"],
+  "exclude": ["dist", "node_modules"],
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react"
@@ -126,7 +125,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });
 ```
@@ -293,7 +292,7 @@ export interface ThemeTokens {
 }
 
 const DISPLAY = "'Archivo Black', system-ui, sans-serif";
-const BODY = "'Spectral Variable', Georgia, serif";
+const BODY = "'Spectral', Georgia, serif";
 const MONO = "'Space Mono', ui-monospace, monospace";
 
 export const themes: Record<ThemeName, ThemeTokens> = {
@@ -721,11 +720,10 @@ Self-hosts fonts (Fontsource), imports the global stylesheet, and applies the de
 ```astro
 ---
 import '@fontsource/archivo-black';
-import '@fontsource/oswald/500.css';
-import '@fontsource/oswald/700.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
-import '@fontsource-variable/spectral';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/600.css';
 import '../styles/global.css';
 import { cssVars } from '../theme/cssVars';
 import { themeVars, DEFAULT_THEME } from '../theme/themes';
@@ -1263,9 +1261,10 @@ git commit -m "feat(pages): landing page with table of contents"
 
   .page-grid {
     display: block !important;
-    max-width: none;
-    margin: 0;
-    padding: 0;
+    /* !important needed to beat Astro's scoped-style specificity on these */
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   body {

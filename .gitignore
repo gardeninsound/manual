@@ -6,3 +6,4 @@ dist/
 screenshots/
 images-raw/
 .superpowers/
+.playwright-mcp/

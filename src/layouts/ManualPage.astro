@@ -1,0 +1,97 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Toc from '../components/Toc.astro';
+import { getCollection } from 'astro:content';
+import { buildToc, adjacent, type NavEntry } from '../content/nav';
+import { cssVars } from '../theme/cssVars';
+import { eraVars } from '../theme/eras';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'manual'>;
+}
+const { entry } = Astro.props;
+const { title, summary, era, chapter, type } = entry.data;
+
+const all = await getCollection('manual');
+const navEntries: NavEntry[] = all.map((e) => ({
+  slug: e.id,
+  title: e.data.title,
+  chapter: e.data.chapter,
+  order: e.data.order,
+}));
+const toc = buildToc(navEntries);
+const { prev, next } = adjacent(toc, entry.id);
+const base = import.meta.env.BASE_URL;
+const articleStyle = cssVars(eraVars(era));
+---
+<BaseLayout title={`${title} · Manual for Public Propaganda`} description={summary}>
+  <div class="page-grid">
+    <aside class="rail"><Toc current={entry.id} /></aside>
+    <article class="article" style={articleStyle}>
+      <header class="article-head">
+        <p class="kicker">{chapter} · {type}</p>
+        <h1>{title}</h1>
+      </header>
+      <slot />
+      <nav class="prevnext" aria-label="Pagination">
+        {prev ? <a href={`${base}${prev.slug}/`}>← {prev.title}</a> : <span></span>}
+        {next ? <a href={`${base}${next.slug}/`}>{next.title} →</a> : <span></span>}
+      </nav>
+      <button class="print-btn" onclick="window.print()">Print this section</button>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 70ch);
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  @media (max-width: 800px) {
+    .page-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  .article { background-color: var(--ground); color: var(--ink); }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+  .article-head h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-step-4);
+    line-height: 0.95;
+    margin: 0.3rem 0 1.5rem;
+  }
+  .prevnext {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--ink-2);
+    padding-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+  }
+  .prevnext a { color: var(--ink); text-decoration: none; }
+  .prevnext a:hover { color: var(--accent); }
+  .print-btn {
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--ink); color: var(--ground); }
+</style>

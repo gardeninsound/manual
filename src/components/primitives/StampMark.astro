@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string;
+  angle?: number;
+}
+const { label, angle = -9 } = Astro.props;
+---
+<span class="stamp" style={`transform: rotate(${angle}deg)`}>{label}</span>
+
+<style>
+  .stamp {
+    display: inline-block;
+    border: 2.5px solid var(--stamp);
+    color: var(--stamp);
+    padding: 4px 9px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--text-step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: var(--stamp-opacity);
+    border-radius: 3px;
+  }
+</style>
