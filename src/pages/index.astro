@@ -1,15 +1,70 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PullQuote from '../components/primitives/PullQuote.astro';
-import StampMark from '../components/primitives/StampMark.astro';
+import { getCollection } from 'astro:content';
+import { buildToc, type NavEntry } from '../content/nav';
+
+const entries = await getCollection('manual');
+const navEntries: NavEntry[] = entries.map((e) => ({
+  slug: e.id,
+  title: e.data.title,
+  chapter: e.data.chapter,
+  order: e.data.order,
+}));
+const toc = buildToc(navEntries);
+const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout title="Manual for Public Propaganda">
-  <main class="mx-auto max-w-2xl p-8">
-    <h1 class="font-display text-accent" style="font-size: var(--text-step-4)">
-      Manual for Public Propaganda
-    </h1>
-    <p class="font-mono text-ink-2">FORM 1-A · FILE NO. 0034</p>
-  <PullQuote cite="guy on the street">It makes me feel like I live in a neighborhood.</PullQuote>
-  <StampMark label="Torn Down" />
+  <main class="home">
+    <p class="formno font-mono">FORM 1-A · FILE NO. 0034 · WEST SEATTLE</p>
+    <h1 class="font-display">Manual for<br />Public Propaganda</h1>
+    <p class="lede">A how-to, a resource, and a ten-year retrospective. Official looking. Still whimsical.</p>
+    <ol class="contents">
+      {toc.map((e) => (
+        <li>
+          <a href={`${base}${e.slug}/`}>
+            <span class="ch">{e.chapter}</span>
+            <span class="ti">{e.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </main>
 </BaseLayout>
+
+<style>
+  .home { max-width: 60ch; margin: 0 auto; padding: 4rem 1.5rem; }
+  .formno {
+    font-size: var(--text-step--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .home h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-step-4);
+    line-height: 0.92;
+    color: var(--accent);
+    margin: 0.4rem 0 1rem;
+  }
+  .lede { font-size: var(--text-step-1); max-width: 48ch; }
+  .contents { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .contents li { border-top: 1px solid var(--ink-2); }
+  .contents a {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .contents a:hover .ti { color: var(--accent); }
+  .ch {
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+    flex: 0 0 9rem;
+  }
+  .ti { font-family: var(--font-display); font-size: var(--text-step-1); }
+</style>
