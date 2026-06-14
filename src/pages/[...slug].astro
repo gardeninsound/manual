@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import ManualPage from '../layouts/ManualPage.astro';
+import Prose from '../components/primitives/Prose.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('manual');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<ManualPage entry={entry}>
+  <Prose>
+    <Content />
+  </Prose>
+</ManualPage>
