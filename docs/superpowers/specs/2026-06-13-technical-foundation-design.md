@@ -51,6 +51,12 @@ shell.
 6. **Deploy:** GitHub Pages via Actions, static output.
 7. **Repo:** new separate repository (`propaganda-manual`); commits authored by
    `vlandham`.
+8. **Visual direction:** through-line is *"an official document being defaced"* —
+   bureaucratic chrome underneath, riso poster takeover on top (mirrors painting
+   over a land-use sign). v1 default leans toward the **high-contrast agitprop**
+   treatment, but the look is **not locked**: it is expressed entirely as swappable
+   theme tokens so it can evolve (or change direction) later without touching
+   components or content. See "Theming & design tokens."
 
 ## Stack
 
@@ -189,6 +195,41 @@ References: Utopia.fyi (fluid type/space), Tufte CSS (sidenotes), Redaction
 (redaction.us), Fontsource; riso/Swiss-grid inspiration (Müller-Brockmann grid
 systems, subverted).
 
+## Theming & design tokens
+
+The visual look is an **isolated, swappable layer** — a generalization of Bear
+Island's `phaseThemeVars` into a full design-token system. Goal: restyle the
+entire manual (or A/B a new direction) by editing tokens, with **no component or
+content changes**.
+
+```
+src/theme/
+  tokens.css   # the variables: color, type, space, chrome knobs
+  themes.ts    # named themes (palette + knob presets) -> emit CSS vars
+  eras.ts      # per-era palette overrides (poster / land-use / mural / church)
+```
+
+**Tokens (the only knobs):**
+- Color: `--ground`, `--ink`, `--ink-2`, `--accent`, `--accent-2`, `--stamp`.
+- Type: `--font-display`, `--font-body`, `--font-mono` + fluid type scale (Utopia).
+- Space: the spacing scale.
+- Chrome knobs: `--paper-texture` (on/off), `--rule-style`, `--blend`
+  (multiply/normal), corner radius, stamp opacity — the switches that turn one
+  direction into another.
+
+**Rules:**
+1. Nothing visual is hardcoded in components — they read only `var(--*)` and
+   Tailwind utilities mapped to tokens. Never branch on theme/era identity.
+2. A **theme** is a named bundle of token values (`agitprop`, `defaced`,
+   `editorial`, …). The three explored directions become theme *presets*;
+   switching the whole site's look = changing one theme name.
+3. **Per-era palettes** are token overrides scoped to a section wrapper — same
+   mechanism, smaller surface.
+4. **Tailwind v4 `@theme`** maps tokens to utility classes (both `var(--ink)` and
+   `text-ink` from one definition).
+5. The type/layout primitives (`Prose`, `PullQuote`, `StampMark`, `FormField`,
+   `ChapterOpener`) consume only tokens, so restyling propagates for free.
+
 ## Zine / print — difficulty ladder
 
 The content is markdown and independent of presentation, which keeps all three
@@ -269,9 +310,9 @@ v1 implements rung 1 and structures content so rungs 2–3 are additive.
   ownership and combating power structures is more honest on low-tech, durable,
   platform-independent infrastructure — the medium as message. **Adopt dithering
   as a deliberate visual + performance technique.**
-- **anemone.studio** — *user-supplied.* A JS/canvas-rendered immersive site (could
-  not be introspected as text). *Open question:* capture which aspect resonates
-  (immersive motion / interaction / minimalism) before drawing lessons from it.
+- **anemone.studio** — *user-supplied.* Referenced for its **risograph prints** —
+  the limited-palette, overprinted, grainy riso look to carry into the visual
+  language and image treatment (alongside Risotto / Hato / People of Print above).
 - **Hundred Rabbits** (100r.co) — off-grid, low-power, offline-first tools + a
   hand-made aesthetic; pairs with Low-Tech Magazine.
 - **Are.na** — community-curated collections/boards; model for the future
