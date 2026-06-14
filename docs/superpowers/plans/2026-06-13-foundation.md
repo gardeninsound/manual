@@ -74,7 +74,7 @@
     "@fontsource/archivo-black": "^5.1.0",
     "@fontsource/oswald": "^5.1.0",
     "@fontsource/space-mono": "^5.1.0",
-    "@fontsource-variable/spectral": "^5.1.0"
+    "@fontsource/spectral": "^5.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
@@ -293,7 +293,7 @@ export interface ThemeTokens {
 }
 
 const DISPLAY = "'Archivo Black', system-ui, sans-serif";
-const BODY = "'Spectral Variable', Georgia, serif";
+const BODY = "'Spectral', Georgia, serif";
 const MONO = "'Space Mono', ui-monospace, monospace";
 
 export const themes: Record<ThemeName, ThemeTokens> = {
@@ -725,7 +725,8 @@ import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/700.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
-import '@fontsource-variable/spectral';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/600.css';
 import '../styles/global.css';
 import { cssVars } from '../theme/cssVars';
 import { themeVars, DEFAULT_THEME } from '../theme/themes';
