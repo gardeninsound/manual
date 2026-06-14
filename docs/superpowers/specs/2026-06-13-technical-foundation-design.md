@@ -141,6 +141,54 @@ Three flagship interactives for v1, each tied to a mandate lesson:
 Interactives must honor reduced motion (collapse to a static/gentle state),
 following Bear Island convention.
 
+## Typography & layout
+
+The "official but whimsical" tone is carried primarily by type and grid.
+
+**Three-voice type system:**
+
+1. **Display / propaganda voice** (chapter titles, pull quotes) — characterful,
+   poster-like. Lead candidate: **Redaction** (redaction.us), which ships in
+   *grades* (10–100) simulating ink spread/degradation — a riso/photocopy quality
+   that reads as both "official document" and "artistic." Alternatives:
+   Bricolage Grotesque, Archivo Black, Anton (woodtype-condensed poster energy).
+2. **Body / reading voice** — a readable humanist serif (Newsreader, Source Serif,
+   or Spectral); leans "published/official" and holds up at length.
+3. **Bureaucratic voice** — a monospace (Spline Sans Mono, JetBrains Mono, or
+   Departure Mono) set uppercase + letterspaced for official chrome: form numbers,
+   field labels, file references, stamp text.
+
+**Type mechanics:**
+- Modular, **fluid (`clamp()`) type scale** generated with **Utopia.fyi** (fluid
+  type *and* spacing), exposed as Tailwind v4 `@theme` tokens.
+- Maintain a **baseline rhythm** (consistent vertical spacing).
+- OpenType features on: ligatures, **tabular/lining figures** for official
+  numbers, small caps for labels, drop caps/versals on chapter openers.
+- **Self-host fonts** via **Fontsource** (or Astro font API), variable where
+  possible, `font-display: swap` + preload + subset (no FOUT; fast on Pages).
+
+**Layout system:**
+- **Manuscript/column grid with a sidenote margin** (Tufte-style) for collaborator
+  quotes, the "Bill" anecdotes, marginalia, and how-to asides. Reference: Tufte CSS.
+  Sidenotes collapse to inline/footnote on mobile and in print.
+- **Official-document chrome as a layout system** (not decoration): form numbers,
+  file stamps, dotted signature lines, classification banners, perforated/tear
+  edges, rubber-stamp overlays — consistently placed.
+- **Riso/overprint aesthetic:** `mix-blend-mode: multiply`, halftone textures,
+  registration-offset duplicate type — which also expresses the mandate's idea of
+  messages layered over one another (old messages as backdrop).
+- **Big pull quotes** for street voices; **per-era palette shifts** over a constant
+  grid (variety without chaos).
+- **Grid parity between web and zine** so the layout maps cleanly to print pages,
+  de-risking the zine export.
+
+**Type/layout primitives layer** (shared by pages and the zine):
+`Prose`, `Sidenote`, `PullQuote`, `StampMark`, `FormField`, `ChapterOpener`.
+
+References: Utopia.fyi (fluid type/space), Tufte CSS (sidenotes), Redaction
+(redaction.us), Fontsource; riso/Swiss-grid inspiration (Müller-Brockmann grid
+systems, subverted).
+
 ## Zine / print — difficulty ladder
 
 The content is markdown and independent of presentation, which keeps all three
