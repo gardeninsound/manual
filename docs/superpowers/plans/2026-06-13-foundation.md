@@ -1264,9 +1264,10 @@ git commit -m "feat(pages): landing page with table of contents"
 
   .page-grid {
     display: block !important;
-    max-width: none;
-    margin: 0;
-    padding: 0;
+    /* !important needed to beat Astro's scoped-style specificity on these */
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   body {
