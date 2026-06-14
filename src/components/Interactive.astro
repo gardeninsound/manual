@@ -1,0 +1,27 @@
+---
+import PosterPole from '../interactives/posterPole/PosterPole.tsx';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+{
+  name === 'poster-pole' ? (
+    <PosterPole client:visible />
+  ) : (
+    <div class="interactive-unknown">Unknown interactive: {name}</div>
+  )
+}
+
+<style>
+  .interactive-unknown {
+    border: 2px dashed var(--stamp);
+    color: var(--stamp);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 1rem;
+    text-align: center;
+  }
+</style>

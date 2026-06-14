@@ -887,7 +887,7 @@ git commit -m "feat(interactive): /lab experiments sandbox"
 **Files:**
 - Create: `src/content/manual/02-poster-era.mdx`
 
-- [ ] **Step 1: Create `src/content/manual/02-poster-era.mdx`**
+- [x] **Step 1: Create `src/content/manual/02-poster-era.mdx`**
 
 ```mdx
 ---
@@ -915,13 +915,13 @@ Nobody asked permission. That's the point — a porous, public message that says
 quietly: someone was here, and you can be too.
 ```
 
-- [ ] **Step 2: Verify end-to-end (build + content sync + route)**
+- [x] **Step 2: Verify end-to-end (build + content sync + route)**
 
 Run: `npm run build`
 Expected: green; content syncs with no Zod errors; `dist/02-poster-era/index.html` exists. Inspect it and confirm: the page title "The Poster Era", the prose, the embedded poster-pole markup (input + chips + "scrape it down"), and that the TOC now lists three history/intro pages in order (mandate → poster-era → bills). Report findings.
 Run: `npm run check` and `npm test` → both green.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/content/manual/02-poster-era.mdx
