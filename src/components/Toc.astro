@@ -17,6 +17,7 @@ const navEntries: NavEntry[] = entries.map((e) => ({
 const toc = buildToc(navEntries);
 ---
 <nav class="toc" aria-label="Manual contents">
+  <a class="masthead" href={import.meta.env.BASE_URL}>Manual for<br />Public Propaganda</a>
   <p class="toc-label">Contents</p>
   <ol>
     {toc.map((e) => (
@@ -28,6 +29,16 @@ const toc = buildToc(navEntries);
 </nav>
 
 <style>
+  .masthead {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-step-1);
+    line-height: 0.95;
+    color: var(--ink);
+    text-decoration: none;
+    margin-bottom: 1.25rem;
+  }
+  .masthead:hover { color: var(--accent); }
   .toc-label {
     font-family: var(--font-mono);
     font-size: var(--text-step--1);
