@@ -25,3 +25,18 @@ export function selectPrintable(pages) {
     .filter((p) => p.data.printable !== false)
     .sort((a, b) => a.data.order - b.data.order);
 }
+
+/** Remove ESM `import ... ;` lines (MDX leftovers). */
+export function stripImports(body) {
+  return body.replace(/^\s*import\s.+?;?\s*$/gm, '');
+}
+
+/** Remove remaining capitalized JSX component tags; return removed tag names. */
+export function stripStrayJsx(body) {
+  const warnings = [];
+  const cleaned = body.replace(/<\/?([A-Z][A-Za-z0-9]*)\b[^>]*>/g, (_, tag) => {
+    if (!warnings.includes(tag)) warnings.push(tag);
+    return '';
+  });
+  return { body: cleaned, warnings };
+}
