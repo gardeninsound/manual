@@ -21,6 +21,17 @@ npm run build    # static build to dist/
    (`title`, `chapter`, `order`, `era`, `type`, `tags`, `summary`).
 2. It appears in the TOC automatically, ordered by `order`.
 
+## Zine PDF export
+Render the manual to a half-letter (5.5×8.5in) PDF for zine printing:
+```bash
+brew install pandoc typst   # one-time
+npm run pdf                  # writes print/manual.pdf
+```
+Tune page size, margins, fonts, and the colophon in `scripts/zine/zine.config.json`.
+Interactive islands are replaced with a caption + live URL + QR code (captions in
+`scripts/zine/interactives.json`). The output is plain reader-order pages — impose
+it into a foldable booklet with Spectrolite.
+
 ## Theming
 All look-and-feel lives in `src/theme/` (`themes.ts`, `eras.ts`). Change the look
 by editing tokens — never hardcode color/font in components.
