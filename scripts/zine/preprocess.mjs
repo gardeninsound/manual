@@ -64,3 +64,8 @@ export function transformInteractives(body, { captions, site, base, qrDir }) {
   });
   return { body: out, used };
 }
+
+/** Render a page to markdown: title as H1 heading, then the cleaned body. */
+export function renderPage({ data, body }) {
+  return `# ${data.title}\n\n${body.trim()}\n`;
+}

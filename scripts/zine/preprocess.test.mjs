@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { interactiveUrl, humanizeCaption, parseFrontmatter, selectPrintable, stripImports, stripStrayJsx, transformInteractives } from './preprocess.mjs';
+import { interactiveUrl, humanizeCaption, parseFrontmatter, selectPrintable, stripImports, stripStrayJsx, transformInteractives, renderPage } from './preprocess.mjs';
 
 describe('interactiveUrl', () => {
   it('joins site, base, and lab route with one slash each', () => {
@@ -108,5 +108,12 @@ describe('transformInteractives', () => {
   it('returns an empty used list when there are no islands', () => {
     const { used } = transformInteractives('Just prose.', opts);
     expect(used).toEqual([]);
+  });
+});
+
+describe('renderPage', () => {
+  it('prepends the title as an H1 and trims the body', () => {
+    const md = renderPage({ data: { title: 'The Poster Era' }, body: '\n\nHello.\n\n' });
+    expect(md).toBe('# The Poster Era\n\nHello.\n');
   });
 });
