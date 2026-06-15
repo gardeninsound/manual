@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { interactiveUrl, humanizeCaption, parseFrontmatter, selectPrintable, stripImports, stripStrayJsx } from './preprocess.mjs';
+import { interactiveUrl, humanizeCaption, parseFrontmatter, selectPrintable, stripImports, stripStrayJsx, transformInteractives } from './preprocess.mjs';
 
 describe('interactiveUrl', () => {
   it('joins site, base, and lab route with one slash each', () => {
@@ -69,5 +69,44 @@ describe('stripStrayJsx', () => {
     const { body, warnings } = stripStrayJsx('Line one<br />line two');
     expect(body).toContain('<br />');
     expect(warnings).toEqual([]);
+  });
+});
+
+describe('transformInteractives', () => {
+  const opts = {
+    captions: { 'poster-pole': 'The poster pole.' },
+    site: 'https://vallandingham.me',
+    base: '/bearisland-manual/',
+    qrDir: 'qr',
+  };
+
+  it('replaces an island with a caption block and records its use', () => {
+    const { body, used } = transformInteractives(
+      'Intro\n\n<Interactive name="poster-pole" />\n\nOutro',
+      opts,
+    );
+    expect(body).not.toContain('<Interactive');
+    expect(body).toContain('The poster pole.');
+    expect(body).toContain('https://vallandingham.me/bearisland-manual/lab/poster-pole');
+    expect(body).toContain('qr/poster-pole.png');
+    expect(used).toEqual([
+      {
+        name: 'poster-pole',
+        caption: 'The poster pole.',
+        url: 'https://vallandingham.me/bearisland-manual/lab/poster-pole',
+        qrFile: 'qr/poster-pole.png',
+      },
+    ]);
+  });
+
+  it('falls back to a humanized caption for unknown names', () => {
+    const { body, used } = transformInteractives('<Interactive name="map-thing" />', opts);
+    expect(body).toContain('Map thing');
+    expect(used[0].caption).toBe('Map thing');
+  });
+
+  it('returns an empty used list when there are no islands', () => {
+    const { used } = transformInteractives('Just prose.', opts);
+    expect(used).toEqual([]);
   });
 });

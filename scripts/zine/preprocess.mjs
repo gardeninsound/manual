@@ -40,3 +40,27 @@ export function stripStrayJsx(body) {
   });
   return { body: cleaned, warnings };
 }
+
+/**
+ * Replace each <Interactive name="X" /> with a blockquote caption block
+ * (caption + live URL + QR image) and return the list of islands used.
+ * Pure: does not generate the QR files, only references their paths.
+ */
+export function transformInteractives(body, { captions, site, base, qrDir }) {
+  const used = [];
+  const re = /<Interactive\s+name=["']([^"']+)["'][^>]*\/>/g;
+  const out = body.replace(re, (_, name) => {
+    const caption = captions[name] ?? humanizeCaption(name);
+    const url = interactiveUrl(name, site, base);
+    const qrFile = `${qrDir}/${name}.png`;
+    used.push({ name, caption, url, qrFile });
+    return [
+      `> **▶ ${caption}**`,
+      `>`,
+      `> Live version: ${url}`,
+      `>`,
+      `> ![](${qrFile}){width=0.9in}`,
+    ].join('\n');
+  });
+  return { body: out, used };
+}
