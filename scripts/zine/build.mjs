@@ -17,13 +17,14 @@ const repoRoot = resolve(here, '../..');
 const contentDir = join(repoRoot, 'src/content/manual');
 const outDir = join(repoRoot, 'print');
 const buildDir = join(outDir, 'build');
+const fontsDir = join(here, 'fonts'); // bundled TTFs Typst loads via --font-path
 const qrDir = 'qr'; // relative path used inside the markdown / pandoc cwd
 
 const DEFAULTS = {
   title: 'Manual',
   page: { width: '5.5in', height: '8.5in' },
   margin: { top: '0.4in', bottom: '0.5in', left: '0.7in', right: '0.7in' },
-  fonts: { body: 'Spectral', heading: 'Archivo Black', mono: 'Space Mono' },
+  fonts: { body: 'Spectral', heading: 'Archivo', mono: 'Space Mono' },
   site: 'https://example.com',
   base: '/',
   colophon: 'Generated {date}',
@@ -94,6 +95,9 @@ async function main() {
   const args = [
     'combined.md',
     '--pdf-engine=typst',
+    '--pdf-engine-opt=--font-path',
+    `--pdf-engine-opt=${fontsDir}`,
+    '--pdf-engine-opt=--ignore-system-fonts',
     '--template', join(here, 'template.typ'),
     ...v('title', config.title),
     ...v('pagewidth', config.page.width),
