@@ -1,0 +1,9 @@
+{
+  "title": "The Bear Island Propaganda Manual",
+  "page": { "width": "5.5in", "height": "8.5in" },
+  "margin": { "top": "0.4in", "bottom": "0.5in", "left": "0.7in", "right": "0.7in" },
+  "fonts": { "body": "Spectral", "heading": "Archivo Black", "mono": "Space Mono" },
+  "site": "https://vallandingham.me",
+  "base": "/bearisland-manual/",
+  "colophon": "The Bear Island Propaganda Manual — made in West Seattle. Generated {date}. https://vallandingham.me/bearisland-manual/"
+}
