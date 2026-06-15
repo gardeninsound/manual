@@ -46,7 +46,14 @@ async function main() {
   requireBinary('pandoc');
   requireBinary('typst');
 
-  const config = { ...DEFAULTS, ...loadJson(join(here, 'zine.config.json'), {}) };
+  const raw = loadJson(join(here, 'zine.config.json'), {});
+  const config = {
+    ...DEFAULTS,
+    ...raw,
+    page: { ...DEFAULTS.page, ...(raw.page ?? {}) },
+    margin: { ...DEFAULTS.margin, ...(raw.margin ?? {}) },
+    fonts: { ...DEFAULTS.fonts, ...(raw.fonts ?? {}) },
+  };
   const captions = loadJson(join(here, 'interactives.json'), {});
 
   // Collect

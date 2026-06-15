@@ -117,3 +117,45 @@ describe('renderPage', () => {
     expect(md).toBe('# The Poster Era\n\nHello.\n');
   });
 });
+
+// --- Robustness regressions (from code review) ---
+
+describe('interactiveUrl edge cases', () => {
+  it('does not double the slash when base is "/"', () => {
+    expect(interactiveUrl('poster-pole', 'https://example.com', '/'))
+      .toBe('https://example.com/lab/poster-pole');
+  });
+
+  it('handles an empty base', () => {
+    expect(interactiveUrl('poster-pole', 'https://example.com', ''))
+      .toBe('https://example.com/lab/poster-pole');
+  });
+});
+
+describe('selectPrintable validation', () => {
+  it('throws a clear error when a printable page lacks a numeric order', () => {
+    expect(() => selectPrintable([{ slug: 'oops', data: {}, body: '' }]))
+      .toThrow(/oops.*order/);
+  });
+});
+
+describe('stripImports multi-line', () => {
+  it('removes a multi-line block import but keeps prose', () => {
+    const body = "import {\n  A,\n  B,\n} from './x';\n\nKeep me.\n";
+    expect(stripImports(body).trim()).toBe('Keep me.');
+  });
+});
+
+describe('transformInteractives attribute order', () => {
+  it('matches when name= is not the first attribute', () => {
+    const { body, used } = transformInteractives('<Interactive client:load name="poster-pole" />', {
+      captions: { 'poster-pole': 'The poster pole.' },
+      site: 'https://vallandingham.me',
+      base: '/bearisland-manual/',
+      qrDir: 'qr',
+    });
+    expect(body).not.toContain('<Interactive');
+    expect(body).toContain('The poster pole.');
+    expect(used[0].name).toBe('poster-pole');
+  });
+});

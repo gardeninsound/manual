@@ -3,8 +3,9 @@ import matter from 'gray-matter';
 /** Build the live URL for an interactive island from its name. */
 export function interactiveUrl(name, site, base) {
   const cleanSite = site.replace(/\/+$/, '');
-  const cleanBase = `/${base.replace(/^\/+|\/+$/g, '')}/`;
-  return `${cleanSite}${cleanBase}lab/${name}`;
+  const cleanBase = base.replace(/^\/+|\/+$/g, '');
+  const path = cleanBase ? `/${cleanBase}/` : '/';
+  return `${cleanSite}${path}lab/${name}`;
 }
 
 /** Fallback caption: "poster-pole" -> "Poster pole". */
@@ -21,14 +22,20 @@ export function parseFrontmatter(raw) {
 
 /** Keep printable pages (printable !== false), sorted by ascending order. */
 export function selectPrintable(pages) {
-  return pages
-    .filter((p) => p.data.printable !== false)
-    .sort((a, b) => a.data.order - b.data.order);
+  const printable = pages.filter((p) => p.data.printable !== false);
+  for (const p of printable) {
+    if (typeof p.data.order !== 'number') {
+      throw new Error(`Printable page "${p.slug}" is missing a numeric "order" field.`);
+    }
+  }
+  return printable.sort((a, b) => a.data.order - b.data.order);
 }
 
-/** Remove ESM `import ... ;` lines (MDX leftovers). */
+/** Remove ESM `import ... ;` lines (MDX leftovers), single-line and multi-line block forms. */
 export function stripImports(body) {
-  return body.replace(/^\s*import\s.+?;?\s*$/gm, '');
+  return body
+    .replace(/^\s*import\s+(?:type\s+)?\{[^}]*\}\s*from\s*['"][^'"]+['"];?\s*$/gm, '')
+    .replace(/^\s*import\s.+?;?\s*$/gm, '');
 }
 
 /** Remove remaining capitalized JSX component tags; return removed tag names. */
@@ -48,7 +55,7 @@ export function stripStrayJsx(body) {
  */
 export function transformInteractives(body, { captions, site, base, qrDir }) {
   const used = [];
-  const re = /<Interactive\s+name=["']([^"']+)["'][^>]*\/>/g;
+  const re = /<Interactive\b[^>]*?\sname=["']([^"']+)["'][^>]*\/>/g;
   const out = body.replace(re, (_, name) => {
     const caption = captions[name] ?? humanizeCaption(name);
     const url = interactiveUrl(name, site, base);
