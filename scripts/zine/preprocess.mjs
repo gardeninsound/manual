@@ -22,7 +22,9 @@ export function parseFrontmatter(raw) {
 
 /** Keep printable pages (printable !== false), sorted by ascending order. */
 export function selectPrintable(pages) {
-  const printable = pages.filter((p) => p.data.printable !== false);
+  const printable = pages.filter(
+    (p) => p.data.printable !== false && p.data.status !== 'draft',
+  );
   for (const p of printable) {
     if (typeof p.data.order !== 'number') {
       throw new Error(`Printable page "${p.slug}" is missing a numeric "order" field.`);
