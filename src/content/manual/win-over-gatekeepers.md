@@ -1,5 +1,5 @@
 ---
-title: "Win Over Gatekeepers"
+title: "Win Over the Gatekeepers"
 chapter: "The Practice"
 section: practice
 order: 300
