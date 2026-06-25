@@ -17,7 +17,8 @@ const palettes: Record<Era, EraPalette> = {
 };
 
 /** Per-era palette override (subset of theme vars), scoped to a section wrapper. */
-export function eraVars(era: Era): Record<string, string> {
+export function eraVars(era?: Era): Record<string, string> {
+  if (!era) return {};
   const p = palettes[era];
   return {
     '--ground': p.ground,

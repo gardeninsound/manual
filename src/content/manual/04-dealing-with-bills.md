@@ -1,7 +1,8 @@
 ---
-title: "Don't Be a Bill"
+title: "How to Battle Bills"
 chapter: "Power & Control"
-order: 4
+section: practice
+order: 210
 era: poster
 type: lesson
 tags: ["power", "perseverance", "bills"]

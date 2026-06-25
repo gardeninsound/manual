@@ -16,4 +16,8 @@ describe('eras', () => {
     const accents = ERAS.map((e: Era) => eraVars(e)['--accent']);
     expect(new Set(accents).size).toBe(ERAS.length);
   });
+
+  it('returns an empty override when era is undefined', () => {
+    expect(eraVars(undefined)).toEqual({});
+  });
 });

@@ -1,7 +1,8 @@
 ---
 title: "Why We Make Propaganda"
 chapter: "Introduction"
-order: 1
+section: foundations
+order: 10
 era: poster
 type: principle
 tags: ["mandate", "why"]
