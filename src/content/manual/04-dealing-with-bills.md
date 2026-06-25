@@ -17,8 +17,9 @@ One day a mother and child added their own poster: "Who gives you the right to
 tear down art?" A friend photographed it before Bill, predictably, tore it down —
 then re-posted the photo, bordered in blue painter's tape, and photographed that.
 Bill tore it down again. The pattern continued, the original message getting
-smaller and smaller inside its borders of blue tape.
+smaller and smaller inside its accumulating borders of blue tape.
 
-The fight for power and control happens at every level. "Bills" are in the world.
-They can be confronted. It takes perseverance. It takes patience. It takes
-fearlessness. It takes whimsy.
+The fight for power and control happens at every level. Bills are in the world.
+They can be confronted. Battling Bills takes perseverance. It takes patience. It
+takes fearlessness. Most of all, it takes whimsy — which is the one weapon Bills
+are never prepared for.
