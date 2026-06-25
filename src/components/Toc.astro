@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { buildToc, type NavEntry } from '../content/nav';
+import { groupBySection, type NavEntry } from '../content/nav';
 
 interface Props {
   current: string;
@@ -12,20 +12,28 @@ const navEntries: NavEntry[] = entries.map((e) => ({
   slug: e.id,
   title: e.data.title,
   chapter: e.data.chapter,
+  section: e.data.section,
   order: e.data.order,
+  status: e.data.status,
 }));
-const toc = buildToc(navEntries);
+const groups = groupBySection(navEntries);
 ---
 <nav class="toc" aria-label="Manual contents">
   <a class="masthead" href={import.meta.env.BASE_URL}>Manual for<br />Public Propaganda</a>
-  <p class="toc-label">Contents</p>
-  <ol>
-    {toc.map((e) => (
-      <li aria-current={e.slug === current ? 'page' : undefined}>
-        <a href={`${import.meta.env.BASE_URL}${e.slug}/`}>{e.title}</a>
-      </li>
-    ))}
-  </ol>
+  {groups.map((g) => (
+    <div class="toc-group">
+      <p class="toc-label">{g.label}</p>
+      <ol>
+        {g.entries.map((e) => (
+          <li aria-current={e.slug === current ? 'page' : undefined}>
+            <a href={`${import.meta.env.BASE_URL}${e.slug}/`}>
+              {e.title}{e.status === 'draft' && <span class="soon"> · soon</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
 </nav>
 
 <style>
@@ -51,4 +59,6 @@ const toc = buildToc(navEntries);
   .toc a { color: var(--ink); text-decoration: none; }
   .toc a:hover { color: var(--accent); }
   .toc li[aria-current='page'] a { color: var(--accent); font-weight: 700; }
+  .toc-group { margin-bottom: 1.25rem; }
+  .soon { color: var(--ink-2); letter-spacing: 0.08em; }
 </style>
