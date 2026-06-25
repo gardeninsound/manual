@@ -6,7 +6,7 @@ order: 130
 era: mural
 type: story
 tags: ["mural", "history", "collaboration"]
-summary: "A wall on California Ave SW, repainted over 100 times across two years, with more than 200 collaborators."
+summary: "A wall on California Ave SW, repainted over 100 times from 2022 to 2025, with more than 200 collaborators."
 ---
 
 There's a wall on California Ave SW, on the side of a building owned by a gas
