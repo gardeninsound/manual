@@ -1,7 +1,8 @@
 ---
 title: "Why We Make Propaganda"
 chapter: "Introduction"
-order: 1
+section: foundations
+order: 10
 era: poster
 type: principle
 tags: ["mandate", "why"]
@@ -15,6 +16,6 @@ It's a form of leaving your mark on the world — like any other art. But it als
 means you have skin in the game in the place you live. This is the gift and the
 responsibility we want to share, so that others have skin in the game too.
 
-It's scary — exposing yourself to others through your work. But it's
-transformative. We want this work to inspire others. We want it to be
-collaborative at its very core.
+It's scary, exposing yourself through your work. But it's transformative. We
+want this work to inspire others. We want it to be collaborative at its very
+core — not just in theme but in practice.

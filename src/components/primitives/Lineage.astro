@@ -1,0 +1,47 @@
+---
+interface Props {
+  tradition: string;
+}
+const { tradition } = Astro.props;
+---
+<aside class="lineage">
+  <p class="lineage-label">Part of a tradition</p>
+  <p class="lineage-tradition">{tradition}</p>
+  <div class="lineage-body"><slot /></div>
+</aside>
+
+<style>
+  .lineage {
+    border-left: 2px solid var(--accent-2);
+    padding: 0.25rem 0 0.25rem 1rem;
+    margin: 1.5rem 0;
+  }
+  @media (min-width: 900px) {
+    .lineage {
+      float: right;
+      width: 16rem;
+      margin: 0.25rem 0 1rem 2rem;
+    }
+  }
+  .lineage-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .lineage-tradition {
+    font-family: var(--font-display);
+    font-size: var(--text-step-1);
+    color: var(--accent-2);
+    margin: 0.15rem 0 0.5rem;
+    line-height: 1.05;
+  }
+  .lineage-body {
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+</style>

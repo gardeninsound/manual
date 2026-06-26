@@ -2,116 +2,123 @@
 
 ## Introduction
 
-We want to make a "manual" for community engagement around shared or social or neighborhood "propaganda". Mike the artist is the primary guru in this practice and this endeavor.
+This is a manual for community "propaganda" — the artist's kind, made with a sly smile.
+Mike the artist is the primary practitioner and the source of this work.
 
-Some definitions:
+**Mike the artist** lives and works in West Seattle. He has made propaganda for ten years.
+His training is in architecture; his practice spans posters, stencils, prints, paintings,
+and puppets.
 
-Mike the artist - an artist who lives and works in the neighborhood of West Seattle. He has been engaged in 'propaganda' making for 10 years. Mike's training is in architecture. His propaganda work spans many mediums including posters, stencils, prints, paintings, and puppets.
+**Propaganda** — used here with a sly smile. This is an artist's propaganda: meant to
+encourage community involvement, collaboration, and the breakdown of political and cultural
+power structures. It started as posters with opaque messages and grew to land-use sign
+takeovers, murals, and more. The work is porous and often spartan — a single word or
+phrase, a reference to a musician or topic, a sentence spread over time or space. Messages
+layer on top of one another; old work becomes the backdrop for the next iteration.
 
-Propaganda - Here the term propaganda is used with a sly smile. This is an artists propaganda. The propaganda is meant to encourage community involvement, collaboration, and the breakdown of political and cultural power systems. This propaganda started as posters around the neighborhood with opaque messages and themes. Eventually this expanded to "land use signs takeovers", more posters, and murals. The propaganda is opaque. It comes from the mind of the artist, but it is "porous" and often spartan. A single word or phrase. A reference to a musician or a topic. A sentence spelled out over time or over space. Often the propaganda is layered on top of one another. Old messages serving as the backdrop for the next iteration.
+**Shared / social / neighborhood** — this art lives in public space and is meant to reach
+people in the course of ordinary life: walking, driving, moving through the neighborhood
+without specifically thinking about art.
 
-shared / social / neighborhood - Here we are trying to get at the nature of this work. Perhaps there is better terminology. This art is in public spaces. This art is meant to be consumed by people engaged in their regular activities. Walking, driving, etc - moving through space but not specifically thinking of art.
-
-Manual - A how to guide with lessons learned in this space. We want Mike's history of how this project unfolded over 10 years. But we specifically want to explain what can be taken over, how it can be taken over, how to keep it moving.
+**The manual** — a how-to with lessons learned. It documents how Mike's project unfolded
+over ten years and, more importantly, explains what can be taken over, how it can be taken
+over, and how to keep it moving.
 
 ## A short and incomplete timeline of Mike's propaganda work
 
-This has spanned a decade. From 2016 to 2026.
-All these times are best guesses and subject to change.
-Eras could be overlapping and partial as well.
+This has spanned a decade, from 2016 to 2026. All dates are best guesses and subject to
+change. Eras overlap and bleed into one another.
 
-### 2016 - 2020: Poster Era
+### 2016 – 2020: Poster Era
 
-From the start till covid (2020?ish) Mike worked primarily with posters.
-He would put posters up at different locations.
-Different locations had different vibes or themes or styles.
+From the start through COVID (~2020), Mike worked primarily with posters — put up at
+different locations, each with its own vibe, theme, or style.
 
-### 2021 - 2023: Land Use Sign Take over
+### 2021 – 2023: Land-Use Sign Takeover
 
-Next, Mike started painting on government documentation that no longer had a function.
-Mike started with the Derelict "Land Use" sign in from of West Seattle Highschool.
-In total, 8-9 Land Use signs throughout the neighborhood were repurposed as canvases.
+Mike began painting on government documentation that had lost its function. He started
+with the derelict "Land Use" sign in front of West Seattle High School (across from
+McDonald's). In total, 8–9 land-use signs throughout the neighborhood were repurposed as
+canvases. Along the way he met collaborators — 7–8 people, 2 of whom did a lot.
 
-### 2022 - 2025: Gas station Mural
+### 2022 – 2025: Gas Station Mural
 
-Mike maintained an ever evolving mural on a wall owned by a gas station on California Ave SW.
-During this two year process the mural went through over 100 iterations. Painted and repainted again and again.
+Mike maintained an ever-evolving mural on a wall owned by a gas station on California Ave SW.
+Across those years the mural went through over 100 iterations — painted and repainted, again
+and again.
 
-During this time Mike had over 200 collaborators. Individuals who joined him in adding a stroke, a letter, a design to the mural.
+Over 200 collaborators joined him across 2022–2025: individuals who added a stroke, a letter,
+a design to the wall. Many stumbled into it — they were walking past, saw someone painting,
+and joined in.
 
-### 2025 - 2026: Admiral Church Era
+### 2025 – 2026: Admiral Church Era
 
-Mike became custodian of the abandoned Admiral Church at California Avenue SW and SW Hill Street.
-He has hosted art events, music events, and other community engagement opportunities in the space.
+Mike became custodian of the abandoned Admiral Church at California Avenue SW and SW Hill
+Street. He has hosted art events, music events, and other community opportunities in the
+space, and collaborated with others — including vintage clothing sales — to put the building
+to use.
 
-He has collaborated with others interested in using the space for other types of events, like vintage clothing sales.
+## Lessons learned
 
-## An incomplete list of lessons learned to share
+### Why we do propaganda
 
-### The Personal and Collaborative Rational to Propaganda
+When asked "why do you do propaganda?" the answer is: because then you can come back later
+and it's proof that you exist.
 
-When asked "why do you do propaganda?"
-We answer: Because then you can come back later and its proof that you exist.
+It's a form of leaving your mark on the world — like any other art. But it also means you
+have "skin in the game" in the place you live. That skin in the game is the gift we want
+to share: make something in your neighborhood and it changes your relationship to it.
 
-Its a form of leaving your mark on the world - like any other art.
-But it also means you have "skin in the game" in the place you live.
+It's scary — exposing yourself through your work. But it's transformative.
 
-This is the gift and the responsibility that we want to share with others in the community.
-So they have skin in the game too.
+> "Thanks for doing that. It makes me feel like I live in a neighborhood."
+> — a man on the street, about the mural.
 
-Its scary - exposing yourself to others through your work. But its transformative.
-We want this work to inspire others. We want this work to be collaborative in its very core.
+### Power and control at every level
 
-'thanks for doing that. it makes me feel like i live in a neighborhood.'
--- guy on the street about the mural.
+This work is about confronting power structures at every level. Many people have a covetous
+relationship with power: we want control and predictability, and we will fight to keep what
+little we have. We reject ambiguity in favor of consistency.
 
-### Power and Control at Every Level
-
-This work is about confronting and combating power structures at every level.
-
-Many humans seem to have a covetous relationship with power. We want power, control, and predictability.
-Humans will fight to keep what little power we have. We will reject ambiguity in favor of consistency.
-
-So this manual is a how to for this propaganda, but it is really instructions for combating these innate behaviors in ourselves as well as others.
+The manual is a how-to for propaganda, but it is really instructions for noticing and
+combating these tendencies — in ourselves as much as in others.
 
 ### Dealing with "Bills"
 
-An anecdote illustrates how this desire for control can play out at the human level. We can extrapolate and expand this as a learning for the manual.
+One of Mike's poster locations was near an apartment complex where a friend, Lane, lived.
+Also in the building was a man they called "Bill." Bill did not like art. Every art poster
+Mike put up, Bill was quick to rip down. Traditional flyers were untouched; art posters
+were not.
 
-One of Mike's poster locations was near an apartment complex where a friend of his lived. Also in this apartment was a man who they named "Bill". Bill did not like art. Every poster Mike put up at this location, Bill was quick to rip down. More traditional flyers and posters were untouched, but Bill really did not like the art posters.
+One day a mother and child added their own poster to the pole: "Who gives you the right to
+tear down art?" Lane photographed it before Bill, predictably, ripped it down.
 
-Mike's friend, Lane, was there to witness and document.
+Lane printed the photo and posted it with blue painter's tape as a border. Photographed it.
+Bill ripped it down. Lane repeated the process — the original message getting smaller and
+smaller, wrapped in successive borders of tape.
 
-One day, a mother and child added their own poster to this pole. It said "who gives you the right to teardown art?"
+The lesson: the fight for power and control happens at every level. Bills exist in the
+world. They can be challenged and confronted. It takes perseverance. It takes patience. It
+takes fearlessness. It takes whimsy.
 
-Lane was able to take a photo of it before Bill, predictably, ripped it down.
-
-Lane printed out the photo of the poster and posted it again on the pole using blue painters tape to border it. He took a picture of this new version, blue tape and all.
-
-Bill ripped it down.
-
-Lane repeated the process with the new photo. The pattern continued, the original message getting smaller and smaller, wrapped in borders of blue tape.
-
-What is the lesson here? The fight for power and control happens at every level. "Bills" are in the world. They can be challenged. They can be confronted. It takes perseverance. It takes patience. It takes fearlessness. It takes whimsy.
-
-## Building the Manual
+## Building the manual
 
 The manual should be a guide, a resource for other communities, and a retrospective.
+Official-looking but still whimsical. The audience is laypeople, casual activists elsewhere,
+and members of the West Seattle community who might want to make things a little bit better.
 
-The manual should be official looking, but also still whimsical.  
-The audience is laypeople. The audience is casual activists in other places. The audience is members of the west seattle community who might want to make things just a little bit better.
-
-Content will be largely written and managed in markdown files. We will want the ability to add interactive experiences to the site. An example: a little in-line game to post posters to a pole.
-
-It would be great to be able to have a system to export or output to a format printable as a zine.
+Content is written and managed in markdown files, with the ability to add interactive
+experiences. It should export to a format printable as a zine.
 
 ---
 
----
+## Source notes (unedited)
+
+*What follows are raw captured notes from conversations with Mike — kept verbatim as a
+primary source. They are not polished prose; they are the seed material the manual grows
+from.*
 
 ---
-
-# Raw Notes
 
 Manual - want to document elements that are important.
 

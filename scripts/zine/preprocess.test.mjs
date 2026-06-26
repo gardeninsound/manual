@@ -49,6 +49,14 @@ describe('selectPrintable', () => {
     selectPrintable(pages);
     expect(pages).toEqual(copy);
   });
+
+  it('drops status:draft pages', () => {
+    const withDraft = [
+      { slug: 'a', data: { order: 1, status: 'published' }, body: '' },
+      { slug: 'd', data: { order: 3, status: 'draft' }, body: '' },
+    ];
+    expect(selectPrintable(withDraft).map((p) => p.slug)).toEqual(['a']);
+  });
 });
 
 describe('stripImports', () => {
