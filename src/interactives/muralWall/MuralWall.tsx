@@ -28,6 +28,8 @@ export default function MuralWall() {
   const drawingRef = useRef(false);
   const movedRef = useRef(false);
   const lastRef = useRef<Point | null>(null);
+  const coveringRef = useRef(false); // true while a fresh coat is rolling on
+  const coverRafRef = useRef<number | null>(null);
 
   const [selected, setSelected] = useState(DEFAULT_PAINT_INDEX);
   const selectedRef = useRef(selected);
@@ -77,7 +79,10 @@ export default function MuralWall() {
     if (!view) return;
     const ro = new ResizeObserver(() => setup());
     ro.observe(view);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      if (coverRafRef.current !== null) cancelAnimationFrame(coverRafRef.current);
+    };
   }, [setup]);
 
   function toDevice(e: PointerEvent<HTMLCanvasElement>): Point {
@@ -112,6 +117,7 @@ export default function MuralWall() {
   }
 
   function onPointerDown(e: PointerEvent<HTMLCanvasElement>) {
+    if (coveringRef.current) return; // ignore painting while a coat is rolling on
     e.preventDefault();
     viewRef.current?.setPointerCapture(e.pointerId);
     drawingRef.current = true;
@@ -157,17 +163,78 @@ export default function MuralWall() {
     render();
   }
 
-  function clearWall() {
+  /**
+   * Roll a fresh, fully-opaque coat over the whole wall in a random palette
+   * color — methodically, band by band, the way someone rolls a wall (each
+   * row sweeps the opposite direction). The new coat becomes the surface to
+   * paint on next. Honors prefers-reduced-motion with an instant fill.
+   */
+  function paintOver() {
+    if (coveringRef.current) return;
     const wall = wallRef.current;
     const wet = wetRef.current;
     if (!wall || !wet) return;
-    const { w, h } = sizeRef.current;
     const wallCtx = wall.getContext('2d');
     const wetCtx = wet.getContext('2d');
     if (!wallCtx || !wetCtx) return;
-    paintConcrete(wallCtx, w, h);
-    wetCtx.clearRect(0, 0, w, h);
-    render();
+    const { w, h } = sizeRef.current;
+    const color = MURAL_PAINTS[Math.floor(Math.random() * MURAL_PAINTS.length)].color;
+
+    wetCtx.clearRect(0, 0, w, h); // drop any in-progress stroke
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      wallCtx.globalAlpha = 1;
+      wallCtx.fillStyle = color;
+      wallCtx.fillRect(0, 0, w, h);
+      render();
+      return;
+    }
+
+    const ROWS = 6;
+    const bandH = h / ROWS;
+    const totalDist = ROWS * w; // each row sweeps the full width
+    const DURATION = 1500; // ms
+
+    coveringRef.current = true;
+    let start: number | null = null;
+
+    const step = (ts: number) => {
+      if (start === null) start = ts;
+      const progress = Math.min(1, (ts - start) / DURATION);
+      const done = progress * totalDist;
+
+      for (let row = 0; row < ROWS; row++) {
+        const rowStart = row * w;
+        if (done <= rowStart) break;
+        const covered = Math.min(done - rowStart, w); // 0..w painted in this row
+        // integer band bounds that overlap by a hair, so adjacent bands leave
+        // no antialiased seam of the old mural between them
+        const yTop = Math.floor(row * bandH);
+        const bandPx = Math.ceil((row + 1) * bandH) - yTop;
+        const leftToRight = row % 2 === 0;
+        const x = leftToRight ? 0 : w - covered;
+        wallCtx.globalAlpha = 1;
+        wallCtx.fillStyle = color;
+        wallCtx.fillRect(x, yTop, covered, bandPx);
+        // a soft leading edge so it reads like a wet roller, not a wipe
+        if (covered < w) {
+          wallCtx.globalAlpha = 0.15;
+          wallCtx.fillStyle = 'rgba(0,0,0,1)';
+          wallCtx.fillRect(leftToRight ? covered - 4 : w - covered, yTop, 4, bandPx);
+          wallCtx.globalAlpha = 1;
+        }
+      }
+      render();
+
+      if (progress < 1) {
+        coverRafRef.current = requestAnimationFrame(step);
+      } else {
+        coveringRef.current = false;
+        coverRafRef.current = null;
+      }
+    };
+    coverRafRef.current = requestAnimationFrame(step);
   }
 
   return (
@@ -201,7 +268,7 @@ export default function MuralWall() {
 
       <div className={styles.footer}>
         <span className={styles.hint}>Roll it on. Layer over what's there — nothing is precious.</span>
-        <button type="button" className={styles.reset} onClick={clearWall}>
+        <button type="button" className={styles.reset} onClick={paintOver}>
           paint it over
         </button>
       </div>
