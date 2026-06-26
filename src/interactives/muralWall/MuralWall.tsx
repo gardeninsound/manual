@@ -26,6 +26,7 @@ export default function MuralWall() {
   const wetRef = useRef<HTMLCanvasElement | null>(null); // in-progress stroke
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 });
   const drawingRef = useRef(false);
+  const movedRef = useRef(false);
   const lastRef = useRef<Point | null>(null);
 
   const [selected, setSelected] = useState(DEFAULT_PAINT_INDEX);
@@ -91,14 +92,16 @@ export default function MuralWall() {
     return Math.min(w, h) / 4;
   }
 
+  function rollerLength(): number {
+    return rollerWidth() * 0.4;
+  }
+
   function stampWet(center: Point, angle: number) {
     const wet = wetRef.current;
     if (!wet) return;
     const ctx = wet.getContext('2d');
     if (!ctx) return;
-    const rw = rollerWidth();
-    const rl = rw * 0.4;
-    const corners = rollerBarCorners(center, angle, rw, rl);
+    const corners = rollerBarCorners(center, angle, rollerWidth(), rollerLength());
     ctx.globalAlpha = 1;
     ctx.fillStyle = MURAL_PAINTS[selectedRef.current].color;
     ctx.beginPath();
@@ -112,10 +115,10 @@ export default function MuralWall() {
     e.preventDefault();
     viewRef.current?.setPointerCapture(e.pointerId);
     drawingRef.current = true;
-    const p = toDevice(e);
-    lastRef.current = p;
-    stampWet(p, 0); // initial dab, default orientation
-    render();
+    movedRef.current = false;
+    lastRef.current = toDevice(e);
+    // No stamp yet: a drag paints from its first move (directional); a click
+    // with no movement lays a single dab on pointer-up.
   }
 
   function onPointerMove(e: PointerEvent<HTMLCanvasElement>) {
@@ -123,7 +126,11 @@ export default function MuralWall() {
     const p = toDevice(e);
     const last = lastRef.current ?? p;
     const angle = strokeAngle(last, p);
-    const spacing = rollerWidth() * 0.4 * 0.5;
+    if (!movedRef.current) {
+      stampWet(last, angle); // paint the start point with the stroke's direction
+      movedRef.current = true;
+    }
+    const spacing = rollerLength() * 0.5;
     for (const pt of interpolatePoints(last, p, spacing)) stampWet(pt, angle);
     lastRef.current = p;
     render();
@@ -132,6 +139,9 @@ export default function MuralWall() {
   function endStroke() {
     if (!drawingRef.current) return;
     drawingRef.current = false;
+    if (!movedRef.current && lastRef.current) {
+      stampWet(lastRef.current, 0); // pure click with no drag: a single dab
+    }
     lastRef.current = null;
     const wall = wallRef.current;
     const wet = wetRef.current;
