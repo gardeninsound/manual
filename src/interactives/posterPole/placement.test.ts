@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { placePoster } from './placement';
+import { placePoster, SHAFT_TOP_PCT, SHAFT_BOTTOM_PCT } from './placement';
 
 describe('placePoster', () => {
   it('clamps angle to within ±8 degrees', () => {
@@ -13,9 +13,9 @@ describe('placePoster', () => {
     expect(p.angleDeg).toBeCloseTo(0);
   });
 
-  it('clamps yPct to the pole bounds (2..98)', () => {
-    expect(placePoster({ clickYFraction: 2, rng: () => 0.5 }).yPct).toBe(98);
-    expect(placePoster({ clickYFraction: -1, rng: () => 0.5 }).yPct).toBe(2);
+  it('clamps yPct to the shaft bounds (below the bend, above the base)', () => {
+    expect(placePoster({ clickYFraction: 2, rng: () => 0.5 }).yPct).toBe(SHAFT_BOTTOM_PCT);
+    expect(placePoster({ clickYFraction: -1, rng: () => 0.5 }).yPct).toBe(SHAFT_TOP_PCT);
   });
 
   it('keeps xPct within 10..90', () => {

@@ -42,13 +42,62 @@
   position: relative;
   width: 100%;
   max-width: 360px;
-  height: 420px;
+  height: 460px;
   cursor: crosshair;
   isolation: isolate;
-  background: linear-gradient(var(--ink-2), var(--ink-2)) center / 14px 100% no-repeat;
+  overflow: hidden;
 }
 .pole:focus-visible { outline: 3px solid var(--accent); }
-.posterAnchor { position: absolute; transform: translate(-50%, -50%); }
+
+/* Cobra-head streetlight, drawn behind the posters and centered on the stage. */
+.lamp {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 200px;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+.lampSvg { display: block; width: 100%; height: auto; overflow: visible; }
+.shaft {
+  position: absolute;
+  top: 56px;
+  bottom: 26px;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  /* cylindrical metal pole: highlight stripe down the middle */
+  background: linear-gradient(
+    to right,
+    var(--ink-2) 0%,
+    color-mix(in srgb, var(--ink-2) 60%, var(--ground)) 45%,
+    var(--ink-2) 100%
+  );
+  z-index: 1;
+}
+.base {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: 40px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: var(--ink-2);
+  clip-path: polygon(0% 100%, 18% 0%, 82% 0%, 100% 100%);
+  z-index: 1;
+}
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  border-top: 2px solid var(--ink-2);
+  z-index: 0;
+}
+.posterAnchor { position: absolute; z-index: 2; }
+.posterCenter { transform: translate(-50%, -50%); }
 .poster {
   padding: 0.45rem 0.65rem;
   max-width: 160px;

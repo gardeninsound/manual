@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { SUGGESTIONS, TREATMENTS, type Treatment } from './posters';
+import { SUGGESTIONS, TREATMENTS, nextPhraseIndex, type Treatment } from './posters';
 
 const MESSAGE_LIMIT = 28; // mirrors message.ts (Task 2); inlined to keep Task 1 self-contained
 const TONES = ['accent', 'accent-2', 'ink'];
@@ -18,6 +18,15 @@ describe('posters data', () => {
     expect(SUGGESTIONS).toEqual(
       expect.arrayContaining(['glad you are here', 'look!', 'around town']),
     );
+  });
+
+  it('cycles to the next phrase index and wraps around', () => {
+    expect(nextPhraseIndex(0, SUGGESTIONS.length)).toBe(1);
+    expect(nextPhraseIndex(SUGGESTIONS.length - 1, SUGGESTIONS.length)).toBe(0);
+  });
+
+  it('guards against a zero-length list', () => {
+    expect(nextPhraseIndex(3, 0)).toBe(0);
   });
 
   it('has at least one treatment, all with valid tone + font', () => {

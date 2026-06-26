@@ -13,6 +13,13 @@ export const SUGGESTIONS: string[] = [
   'make a duck',
 ];
 
+/** Advance to the next suggestion index, wrapping around. Drives the phrase
+ *  that changes after every poster goes up. */
+export function nextPhraseIndex(current: number, length: number = SUGGESTIONS.length): number {
+  if (length <= 0) return 0;
+  return (current + 1) % length;
+}
+
 /** Visual styles a posted poster can take, for variety. */
 export const TREATMENTS: Treatment[] = [
   { tone: 'accent', font: 'display' },
