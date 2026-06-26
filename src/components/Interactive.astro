@@ -1,5 +1,6 @@
 ---
 import PosterPole from '../interactives/posterPole/PosterPole.tsx';
+import MuralWall from '../interactives/muralWall/MuralWall.tsx';
 
 interface Props {
   name: string;
@@ -9,6 +10,8 @@ const { name } = Astro.props;
 {
   name === 'poster-pole' ? (
     <PosterPole client:visible />
+  ) : name === 'mural-wall' ? (
+    <MuralWall client:visible />
   ) : (
     <div class="interactive-unknown">Unknown interactive: {name}</div>
   )
