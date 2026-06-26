@@ -25,9 +25,9 @@ const groups = groupBySection(navEntries);
       <p class="toc-label">{g.label}</p>
       <ol>
         {g.entries.map((e) => (
-          <li aria-current={e.slug === current ? 'page' : undefined}>
+          <li aria-current={e.slug === current ? 'page' : undefined} class={e.status === 'draft' ? 'is-draft' : undefined}>
             <a href={`${import.meta.env.BASE_URL}${e.slug}/`}>
-              {e.title}{e.status === 'draft' && <span class="soon"> · soon</span>}
+              <span class="ti">{e.title}</span>{e.status === 'draft' && <span class="soon">soon</span>}
             </a>
           </li>
         ))}
@@ -60,5 +60,15 @@ const groups = groupBySection(navEntries);
   .toc a:hover { color: var(--accent); }
   .toc li[aria-current='page'] a { color: var(--accent); font-weight: 700; }
   .toc-group { margin-bottom: 1.25rem; }
-  .soon { color: var(--ink-2); letter-spacing: 0.08em; }
+  .toc li.is-draft a { color: var(--ink-2); }
+  .soon {
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-size: 0.68em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    white-space: nowrap;
+    vertical-align: 0.08em;
+  }
 </style>

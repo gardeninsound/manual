@@ -41,7 +41,7 @@ const base = import.meta.env.BASE_URL;
             <li>
               <a href={`${base}${e.slug}/`}>
                 <span class="ch">{e.chapter}</span>
-                <span class="ti">{e.title}{e.status === 'draft' && <span class="soon"> · soon</span>}</span>
+                <span class="ti">{e.title}{e.status === 'draft' && <span class="soon">soon</span>}</span>
               </a>
             </li>
           ))}
@@ -98,5 +98,15 @@ const base = import.meta.env.BASE_URL;
     margin: 2.5rem 0 0.5rem;
   }
   .contents-group .contents { margin: 0; }
-  .soon { color: var(--ink-2); font-family: var(--font-mono); font-size: var(--text-step--1); }
+  .soon {
+    display: inline-block;
+    margin-left: 0.5rem;
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: 0.15em;
+  }
 </style>
