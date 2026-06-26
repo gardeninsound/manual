@@ -6,7 +6,7 @@ const manual = defineCollection({
   schema: z.object({
     title: z.string(),
     chapter: z.string(),
-    section: z.enum(['foundations', 'story', 'practice', 'reference']),
+    section: z.enum(['foundations', 'story', 'practice']),
     order: z.number(),
     era: z.enum(['poster', 'land-use', 'mural', 'church']).optional(),
     type: z.enum(['lesson', 'story', 'how-to', 'principle']),

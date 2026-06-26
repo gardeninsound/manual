@@ -1,10 +1,9 @@
-export type Section = 'foundations' | 'story' | 'practice' | 'reference';
+export type Section = 'foundations' | 'story' | 'practice';
 
 export const SECTIONS: { key: Section; label: string }[] = [
   { key: 'foundations', label: 'Foundations' },
   { key: 'story', label: 'The Story' },
   { key: 'practice', label: 'The Practice' },
-  { key: 'reference', label: 'Lineage & Reference' },
 ];
 
 export interface NavEntry {

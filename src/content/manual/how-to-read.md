@@ -1,5 +1,5 @@
 ---
-title: "How to Read This Manual"
+title: "How to Use This Resource"
 chapter: "Foundations"
 section: foundations
 order: 20

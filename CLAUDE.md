@@ -17,14 +17,15 @@ anyone who wants to leave a mark and give others skin in the game.
 **The strategy spine (canonical section order):**
 
 ```
-foundations → story → practice → reference
+foundations → story → practice
 ```
 
 - **Foundations** — orientation and why
 - **The Story** — Mike's ten years of context (poster era, land-use signs, gas-station
   mural, Admiral Church)
 - **The Practice** — transferable strategies, each earned by a specific West Seattle moment
-- **Lineage & Reference** — the traditions this work belongs to, sources, colophon
+
+_(A `resources` section may be added later.)_
 
 ---
 
@@ -63,7 +64,7 @@ prefix required; ordering is driven by `order` frontmatter.
 ---
 title: "Human-readable title"          # required
 chapter: "Section name as displayed"   # required — free text, shown in page kicker
-section: foundations                   # required — one of: foundations | story | practice | reference
+section: foundations                   # required — one of: foundations | story | practice
 order: 240                             # required — integer, spaced by 10s so pages can be inserted
 era: mural                             # optional — one of: poster | land-use | mural | church
 type: principle                        # required — one of: lesson | story | how-to | principle
