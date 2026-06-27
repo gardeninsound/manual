@@ -164,8 +164,8 @@ export default function HandPuppet() {
           <motion.circle cx={128} cy={98} r={5} className={styles.pupil} style={{ x: pupilX, y: pupilY }} />
 
           {/* eyelids: closed when resting / blinking */}
-          <motion.rect x={79} y={80} width={26} height={18} className={styles.lid} style={{ scaleY: lidScale, transformBox: 'fill-box', transformOrigin: 'top' }} />
-          <motion.rect x={115} y={80} width={26} height={18} className={styles.lid} style={{ scaleY: lidScale, transformBox: 'fill-box', transformOrigin: 'top' }} />
+          <motion.rect x={79} y={80} width={26} height={18} className={styles.lid} style={{ scaleY: lidScale, transformBox: 'fill-box', originX: 0.5, originY: 0 }} />
+          <motion.rect x={115} y={80} width={26} height={18} className={styles.lid} style={{ scaleY: lidScale, transformBox: 'fill-box', originX: 0.5, originY: 0 }} />
 
           {/* brows lift when looking up */}
           <motion.g style={{ y: browY }}>
