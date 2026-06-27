@@ -27,6 +27,14 @@ export default function HandPuppet() {
   const cavityOpacity = useTransform(jawRot, [0, MAX_JAW_DEG], [0, 1]);
   const lidScale = useTransform(lidY, [0, LID_REST], [0, 1]);
 
+  // the jaw hinges from a random mouth corner each talk, so it opens on either
+  // side. originX 0 = left corner (sign +1 swings open to the right); originX 1
+  // = right corner (sign -1 swings open to the left). (Motion ignores
+  // transformOrigin in `style`, so we drive originX/originY directly.)
+  const [jawOriginX, setJawOriginX] = useState(0.5);
+  const jawSignRef = useRef(1);
+  const signedJaw = useTransform(jawRot, (v) => v * jawSignRef.current);
+
   function wake() {
     setAlive(true);
     headY.set(0);
@@ -60,6 +68,10 @@ export default function HandPuppet() {
 
   function onPointerDown(e: PointerEvent<SVGSVGElement>) {
     svgRef.current?.setPointerCapture(e.pointerId);
+    // pick a random hinge corner so the mouth opens on either side
+    const hingeLeft = Math.random() < 0.5;
+    jawSignRef.current = hingeLeft ? 1 : -1;
+    setJawOriginX(hingeLeft ? 0 : 1);
     wake();
     setTalking(true);
   }
@@ -138,7 +150,7 @@ export default function HandPuppet() {
           <motion.ellipse cx={110} cy={128} rx={34} ry={20} className={styles.cavity} style={{ opacity: cavityOpacity }} />
 
           {/* lower jaw, hinged at the mouth line */}
-          <motion.g style={{ rotate: jawRot, transformBox: 'fill-box', transformOrigin: 'center top' }}>
+          <motion.g style={{ rotate: signedJaw, transformBox: 'fill-box', originX: jawOriginX, originY: 0 }}>
             <path className={styles.jaw} d="M72 128 Q110 124 148 128 Q150 150 110 156 Q70 150 72 128 Z" />
           </motion.g>
 
