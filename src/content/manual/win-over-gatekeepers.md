@@ -5,7 +5,7 @@ section: practice
 order: 300
 type: lesson
 tags: ["gatekeepers", "organization", "permits"]
-summary: "Permits, owners, and institutions — how organization and a few letters move a 'no' to a 'yes'."
+summary: "Permits, owners, and institutions: how organization and a few letters move a 'no' to a 'yes'."
 status: draft
 ---
 

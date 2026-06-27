@@ -5,7 +5,7 @@ section: practice
 order: 290
 type: principle
 tags: ["relational", "conversation", "value"]
-summary: "The value isn't the object — it's the public back-and-forth it sets off."
+summary: "The value lives in the public back-and-forth the object sets off, not in the object."
 status: draft
 ---
 
