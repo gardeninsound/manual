@@ -31,6 +31,14 @@ export default function MuralWall() {
   const coveringRef = useRef(false); // true while a fresh coat is rolling on
   const coverRafRef = useRef<number | null>(null);
 
+  // Stable window-listener delegates: a stroke listens on `window` for the whole
+  // gesture, which is reliable on touch (iOS can drop setPointerCapture moves).
+  // The delegates forward to the latest impls assigned below each render.
+  const moveImpl = useRef<(e: { clientX: number; clientY: number }) => void>(() => {});
+  const endImpl = useRef<() => void>(() => {});
+  const winMove = useRef((e: globalThis.PointerEvent) => moveImpl.current(e)).current;
+  const winEnd = useRef(() => endImpl.current()).current;
+
   const [selected, setSelected] = useState(DEFAULT_PAINT_INDEX);
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
@@ -82,10 +90,13 @@ export default function MuralWall() {
     return () => {
       ro.disconnect();
       if (coverRafRef.current !== null) cancelAnimationFrame(coverRafRef.current);
+      window.removeEventListener('pointermove', winMove);
+      window.removeEventListener('pointerup', winEnd);
+      window.removeEventListener('pointercancel', winEnd);
     };
-  }, [setup]);
+  }, [setup, winMove, winEnd]);
 
-  function toDevice(e: PointerEvent<HTMLCanvasElement>): Point {
+  function toDevice(e: { clientX: number; clientY: number }): Point {
     const view = viewRef.current!;
     const rect = view.getBoundingClientRect();
     const dpr = sizeRef.current.dpr;
@@ -119,15 +130,19 @@ export default function MuralWall() {
   function onPointerDown(e: PointerEvent<HTMLCanvasElement>) {
     if (coveringRef.current) return; // ignore painting while a coat is rolling on
     e.preventDefault();
-    viewRef.current?.setPointerCapture(e.pointerId);
     drawingRef.current = true;
     movedRef.current = false;
     lastRef.current = toDevice(e);
+    // Listen on window for the rest of the gesture so a stroke keeps painting
+    // even if the pointer leaves the canvas — works on touch and mouse alike.
+    window.addEventListener('pointermove', winMove);
+    window.addEventListener('pointerup', winEnd);
+    window.addEventListener('pointercancel', winEnd);
     // No stamp yet: a drag paints from its first move (directional); a click
     // with no movement lays a single dab on pointer-up.
   }
 
-  function onPointerMove(e: PointerEvent<HTMLCanvasElement>) {
+  function paintMove(e: { clientX: number; clientY: number }) {
     if (!drawingRef.current) return;
     const p = toDevice(e);
     const last = lastRef.current ?? p;
@@ -145,6 +160,9 @@ export default function MuralWall() {
   function endStroke() {
     if (!drawingRef.current) return;
     drawingRef.current = false;
+    window.removeEventListener('pointermove', winMove);
+    window.removeEventListener('pointerup', winEnd);
+    window.removeEventListener('pointercancel', winEnd);
     if (!movedRef.current && lastRef.current) {
       stampWet(lastRef.current, 0); // pure click with no drag: a single dab
     }
@@ -237,6 +255,10 @@ export default function MuralWall() {
     coverRafRef.current = requestAnimationFrame(step);
   }
 
+  // keep the stable window delegates pointing at the latest stroke handlers
+  moveImpl.current = paintMove;
+  endImpl.current = endStroke;
+
   return (
     <div className={styles.stage}>
       <div className={styles.palette} role="group" aria-label="Paint colors">
@@ -260,10 +282,6 @@ export default function MuralWall() {
         aria-label="Concrete wall — drag to roll paint onto it"
         tabIndex={0}
         onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endStroke}
-        onPointerCancel={endStroke}
-        onPointerLeave={endStroke}
       />
 
       <div className={styles.footer}>
