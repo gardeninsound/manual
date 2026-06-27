@@ -28,6 +28,7 @@ const base = import.meta.env.BASE_URL;
 const articleStyle = cssVars(eraVars(era));
 ---
 <BaseLayout title={`${title} · Manual for Public Propaganda`} description={summary}>
+  <a class="mobile-home" href={base}>Manual for Public Propaganda</a>
   <div class="page-grid">
     <aside class="rail"><Toc current={entry.id} /></aside>
     <article class="article" style={articleStyle}>
@@ -60,8 +61,29 @@ const articleStyle = cssVars(eraVars(era));
     margin: 0 auto;
     padding: 3rem 1.5rem;
   }
+  .mobile-home { display: none; }
   @media (max-width: 800px) {
     .page-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .rail { display: none; }
+    .mobile-home {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--ground);
+      border-bottom: 1px solid var(--ink-2);
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-step--1);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .mobile-home:hover { color: var(--accent); }
+    .prevnext { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+    .prevnext a { padding: 0.6rem 0; }
+    .prevnext a:last-child { text-align: right; }
   }
   .article { background-color: var(--ground); color: var(--ink); }
   .kicker {
