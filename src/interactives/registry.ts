@@ -16,4 +16,9 @@ export const INTERACTIVES: InteractiveMeta[] = [
     label: 'Mural Wall',
     description: 'Roll bright pastel paint onto a concrete wall — layer over what\'s there.',
   },
+  {
+    key: 'hand-puppet',
+    label: 'Hand Puppet',
+    description: 'Move to make it look around; press and hold to make it talk.',
+  },
 ];
