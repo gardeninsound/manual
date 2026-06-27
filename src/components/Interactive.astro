@@ -1,6 +1,7 @@
 ---
 import PosterPole from '../interactives/posterPole/PosterPole.tsx';
 import MuralWall from '../interactives/muralWall/MuralWall.tsx';
+import HandPuppet from '../interactives/handPuppet/HandPuppet.tsx';
 
 interface Props {
   name: string;
@@ -12,6 +13,8 @@ const { name } = Astro.props;
     <PosterPole client:visible />
   ) : name === 'mural-wall' ? (
     <MuralWall client:visible />
+  ) : name === 'hand-puppet' ? (
+    <HandPuppet client:visible />
   ) : (
     <div class="interactive-unknown">Unknown interactive: {name}</div>
   )
