@@ -10,4 +10,4 @@ summary: "Turn a wall or pole into a fill-in-the-blank invitation the neighborho
 status: draft
 ---
 
-*To write: a wall/pole turned into a prompt. Lineage: Candy Chang's Before I Die — invitations scale (docs/research/03).*
+*To write: a wall/pole turned into a prompt. Lineage: Candy Chang's Before I Die, invitations scale (docs/research/03).*

@@ -5,7 +5,7 @@ section: practice
 order: 310
 type: how-to
 tags: ["documentation", "proof", "archive"]
-summary: "Collect photos, videos, and the stories people tell about the work — proof you exist."
+summary: "Collect photos, videos, and the stories people tell about the work: proof you exist."
 status: draft
 ---
 
