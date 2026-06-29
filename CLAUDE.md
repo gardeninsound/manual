@@ -98,6 +98,44 @@ Set `status: draft` on any page that is a scaffold or work-in-progress:
 A draft stub needs: complete frontmatter + a one-line italic body note with the intended
 content so a future author knows where to start.
 
+### Artist round-trip (Google Doc)
+
+Mike edits prose in a native Google Doc; Claude ports it back to the site. The doc is
+generated from — and mirrored at — `docs/input/content_raw.md` (clean markdown, no
+frontmatter). Use the **google-docs** skill to read/write the doc.
+
+- **Doc:** "Manual for Public Propaganda — Content (editing surface)"
+- **ID:** `1-EtdX5H__5KZUqTXHUKH-gGSteqyORPpSRLuUbYcOUk`
+
+Structure of the doc (and the mirror file):
+
+```
+# FOUNDATIONS              ← H1: section banner (foundations | story | practice)
+## Why We Make Propaganda  ← H2: page title (editable)
+`01-mandate` · foundations · published   ← meta line; first token = slug
+<body prose>
+```
+
+The doc carries **body prose only** — no frontmatter. Interactives appear as
+`[[interactive: name]]` placeholders (not the `<Interactive />` component). Page bodies use
+H3 (`###`) for any internal sub-headings, never H1/H2.
+
+When asked to **"pull in the latest from the manual doc"**:
+
+1. Read the doc with the google-docs skill (`read_doc.py <ID>`).
+2. Each `## ` heading starts a page; the next line's first token (before ` · `) is the slug,
+   which maps to `src/content/manual/<slug>.{md,mdx}`.
+3. Merge each page's prose into the matching file's **body**, leaving all frontmatter intact.
+4. Convert `[[interactive: name]]` back to `<Interactive name="name" />` (and restore the MDX
+   `import` line — those files must keep the `.mdx` extension).
+5. Apply any H2 title change to the file's `title` frontmatter.
+6. **Don't** flip `status: draft` → `published` automatically — leave that to the user unless
+   they say otherwise.
+7. Refresh the `docs/input/content_raw.md` mirror, then show the diff for review before committing.
+
+**Tooling note:** scripts live in `~/.claude/skills/google-docs/scripts`; run with
+`PYTHONPATH="$HOME/.claude/skills/google-workspace-shared/scripts:$HOME/.claude/skills/google-docs/scripts" ~/.claude/google-workspace-venv/bin/python …`
+
 ---
 
 ## Theme rule
