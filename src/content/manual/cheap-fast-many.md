@@ -9,4 +9,4 @@ summary: "The economics of the multiple: why a photocopier beats a gallery for p
 status: draft
 ---
 
-*To write: the night-printing / postering routine. Lineage: Atelier Populaire, cheap, fast, anonymous, many (docs/research/01).*
+*To write: the night-printing / postering routine.*

@@ -79,26 +79,13 @@ printable: true                        # optional — true (default) | false
 - `order` numbers ascend across all sections so prev/next navigation works globally.
 - `era` is optional; used for palette theming on Story pages, decoration only elsewhere.
 
-### The two-layer Practice pattern
+### The Practice pattern
 
-Practice pages are `.mdx` and embed a `<Lineage>` sidebar alongside the West Seattle story:
-
-```mdx
-import Lineage from '../../components/primitives/Lineage.astro';
-
-<Lineage tradition="WPA posters · Détournement">
-  The WPA printed ~2 million civic posters with no mandated house style — proof
-  the "official" form belongs to whoever picks it up. Détournement reuses a
-  familiar form to carry a new meaning.
-</Lineage>
-
-The derelict Land Use sign in front of West Seattle High School still had its
-mounting hardware, its official coloring — it just no longer had any city business.
-So we painted on it...
-```
-
-The sidebar floats right on wide screens, stacks on narrow. Keep the lineage note to
-1–2 sentences, then let the West Seattle story carry the lesson.
+Each Practice page is a single transferable strategy, earned by a specific West Seattle
+moment. Keep the lesson grounded in what actually happened (a corner, a sign, a wall),
+and write it as a starting point the reader can adapt — not as doctrine anchored to an
+external source or tradition. Don't attribute the move to outside artists or movements;
+let the West Seattle story carry it.
 
 ### Drafts
 
@@ -109,7 +96,7 @@ Set `status: draft` on any page that is a scaffold or work-in-progress:
 - **Excluded from the zine PDF** automatically.
 
 A draft stub needs: complete frontmatter + a one-line italic body note with the intended
-content and lineage source so a future author knows where to start.
+content so a future author knows where to start.
 
 ---
 

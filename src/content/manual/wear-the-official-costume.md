@@ -8,14 +8,6 @@ type: principle
 tags: ["official-form", "land-use", "detournement"]
 summary: "An authoritative civic look is a costume anyone can wear: official form carrying an unofficial message."
 ---
-import Lineage from '../../components/primitives/Lineage.astro';
-
-<Lineage tradition="WPA posters · Détournement">
-  The WPA Federal Art Project printed an estimated two million civic posters
-  with no mandated house style, which tells you the "official" public form
-  belongs to whoever picks it up. Détournement, developed in the 1950s, names
-  the move: reuse a familiar form so it carries a new, often opposite meaning.
-</Lineage>
 
 A government "Land Use" sign carries a very specific kind of authority. It says:
 *something official is being communicated here. Pay attention.* Most people

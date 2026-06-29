@@ -16,9 +16,8 @@ it gone. Some are lessons, some are step-by-step how-tos, some are principles to
 keep in your pocket. None of them are abstract. Every one is earned by a
 specific moment on a specific West Seattle corner.
 
-Many pages carry a short note in the margin (*part of a tradition*) that places
-the move in a lineage of artists and organizers who got there first. The note
-situates the work; the story keeps it ours.
+None of these are finished doctrine. Each is a starting point: take the move,
+test it on your own block, and let it change shape in your hands.
 
 A few entries are still being written (marked *soon*). The list will keep
 growing. Take what's useful to your own block, and leave the rest.
