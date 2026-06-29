@@ -25,10 +25,9 @@ can carry to your own block or corner or community. Each Practice entry has a
 kind (*lesson*, *story*, *how-to*, or *principle*), and every one is earned by
 something that actually happened on a specific West Seattle corner.
 
-Most Practice pages carry a small lineage note, a sidebar that says "part of a
-tradition called X." It names the larger company this work belongs to
-(détournement, the Atelier Populaire, relational art) without letting the
-lineage swamp the story. Two layers: where it comes from, and where it lives.
+None of the Practice pages are finished doctrine. Each one is a starting point,
+a move that worked here, written so you can pick it up, test it on your own
+block, and let it change shape in your hands.
 
 Read whatever you need. Start at the mural era. Start at the how-tos. This
 belongs to you too, so take what's useful and put it to work on your block.

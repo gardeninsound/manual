@@ -9,4 +9,4 @@ summary: "The value lives in the public back-and-forth the object sets off, not 
 status: draft
 ---
 
-*To write: the poster-pole layering / a specific exchange. Lineage: relational aesthetics (docs/research/02).*
+*To write: the poster-pole layering / a specific exchange.*

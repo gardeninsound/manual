@@ -8,14 +8,6 @@ type: principle
 tags: ["porous", "opaque", "interpretation"]
 summary: "A single word, a phrase, a reference: spartan and open, so the neighborhood finishes the meaning."
 ---
-import Lineage from '../../components/primitives/Lineage.astro';
-
-<Lineage tradition="Relational / social-practice art">
-  Relational aesthetics names a practice where the medium is the social
-  situation the artwork creates rather than a static object. The encounter
-  itself is the work, and its value lives in the public back-and-forth instead
-  of the thing on the wall.
-</Lineage>
 
 The propaganda from the poster era was opaque. A single word. A phrase. A
 reference to a musician or a topic that some people would catch and others
@@ -35,7 +27,7 @@ specifically, and was therefore available to be about all of them. A phrase on
 a pole becomes a neighborhood Rorschach. The wall holds the question; the
 neighborhood provides the answers.
 
-That is relational art in practice. The object (the poster, the letter on the
+That is the whole move. The object (the poster, the letter on the
 mural, the message on the sign) is just the occasion. The conversation it starts
 is the artwork. You keep it porous so the conversation can get in.
 

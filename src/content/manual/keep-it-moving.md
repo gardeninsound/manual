@@ -8,15 +8,6 @@ type: principle
 tags: ["iteration", "layering", "mural"]
 summary: "Nothing is precious. Old messages become the backdrop for the next ones, and the work breathes by being redone."
 ---
-import Lineage from '../../components/primitives/Lineage.astro';
-
-<Lineage tradition="Atelier Populaire · Tactical urbanism">
-  The Atelier Populaire in Paris, 1968, treated posters as disposable weapons:
-  rapid silkscreening, cheap multiples, authorship refused. The gesture was
-  temporary on purpose; speed and replaceability were the whole idea. Tactical
-  urbanism later formalized the same instinct: the intervention is explicitly
-  short-term, designed to be demonstrative rather than permanent.
-</Lineage>
 
 The gas-station wall on California Ave SW turned more than a hundred times in
 two years. Painted and repainted, again and again. No version was the final

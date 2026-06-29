@@ -8,14 +8,6 @@ type: how-to
 tags: ["surfaces", "how-to", "psychogeography"]
 summary: "How to spot a canvas: surfaces that have lost their function and corners nobody is defending."
 ---
-import Lineage from '../../components/primitives/Lineage.astro';
-
-<Lineage tradition="Situationist psychogeography">
-  The Situationist International proposed the dérive (drifting through a city
-  by feel rather than by map) and psychogeography: the idea that specific
-  corners, streets, and surfaces shape mood and behavior. The neighborhood
-  itself is the medium.
-</Lineage>
 
 A consistent pattern runs across the last ten years of this work in West
 Seattle: a derelict "Land Use" sign in front of the high school, a gas-station
