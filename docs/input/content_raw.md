@@ -1,15 +1,20 @@
 # READ ME FIRST
 
-This is the editing surface for the *Manual for Public Propaganda*. Edit the prose here; Claude ports it back to the website. Last synced from the site: 2026-06-29.
+This is the editing surface for the *Manual for Public Propaganda*. Edit the prose here; Claude ports it back to the website. Last synced from the site: 2026-12-06.
 
 - Each page is a **Heading 2** — its title. Edit the title freely.
-- Under each title sits a small line like `keep-it-moving` · practice · published. Leave the `code` slug alone: it's the address Claude uses to find the right page. Ignore the rest.
+
+- Under each title sits a small line like keep-it-moving · practice · published. Leave the code slug alone: it's the address Claude uses to find the right page. Ignore the rest.
+
 - Write naturally. **Bold** and *italics* carry over. For a sub-section inside a page, use a **Heading 3**.
-- A line like `[[interactive: poster-pole]]` marks a live gadget on the website (a clickable pole, a paintable wall). Leave it where it is and write around it.
+
+- A line like [[interactive: poster-pole]] marks a live gadget on the website (a clickable pole, a paintable wall). Leave it where it is and write around it.
+
 - A page marked **draft** is a stub waiting to be written; the italic note says what should go there. Replace the note with real prose when ready.
+
 - The big headings (FOUNDATIONS, THE STORY, THE PRACTICE) just group the pages. Leave them alone.
 
-When you've made changes, tell Claude **"pull in the latest from the manual doc"** and they'll update the site page by page, leaving all the site plumbing intact.
+When you've made changes, tell Claude "pull in the latest from the manual doc" and they'll update the site page by page, leaving all the site plumbing intact.
 
 # FOUNDATIONS
 
@@ -19,11 +24,11 @@ When you've made changes, tell Claude **"pull in the latest from the manual doc"
 
 When asked "why do you do propaganda?" we answer: because then you can come back later and it's proof that you exist.
 
-It's a way of leaving your mark on the world, like any other art. But it also means you have skin in the game where you live. That's the gift and the responsibility we want to share, so other people get skin in the game too.
+It's a way of leaving your mark, like any other art. It also gives you skin in the game where you live. Make something in your neighborhood and your relationship to it changes. That's what we want to pass on.
 
-It's scary, exposing yourself through your work, and it changes you. We want this work to inspire other people, and we want it collaborative in the making itself, not only in what it says.
+Putting your work out where anyone can see it (or tear it down) is scary. It also changes you, and it's better when other people make it with you.
 
-So try it. Type something and put it up on the pole, then put up another. The phrase keeps changing, and old messages become the backdrop for new ones. When you scrape it all down, it drifts to the ground and the next person starts over.
+So try it. Type something and put it up on the pole, then put up another. New messages go up over the old ones. Scrape it all down and it drifts to the ground, and the next person starts over.
 
 `[[interactive: poster-pole]]`
 
@@ -31,17 +36,13 @@ So try it. Type something and put it up on the pole, then put up another. The ph
 
 `how-to-read` · foundations · published
 
-This manual is not meant to be read front to back. Think of it less like a textbook and more like the *Whole Earth Catalog*: a curated collection of things worth knowing, organized so you can dip in anywhere and still find something useful.
+You don't have to read this front to back. Dip in wherever you like.
 
-There are two axes.
+It has two parts. **The Story** covers ten years of work in West Seattle: posters on poles, paint on old government signs, and storefront walls painted over again and again. Read it for where all of this came from.
 
-**The Story** traces ten years of work in West Seattle. It runs from poles and walls in the poster era to derelict government signs, a gas-station wall painted and repainted over a hundred times, and an abandoned church. Read these pages for context: why any of this started, what happened, and what each era taught.
+**The Practice** is how to do it yourself. Each page is one strategy, and each one comes from something that actually happened on a West Seattle corner.
 
-**The Practice** is the transferable part: strategies, patterns, and lessons you can carry to your own block or corner or community. Each Practice entry has a kind (*lesson*, *story*, *how-to*, or *principle*), and every one is earned by something that actually happened on a specific West Seattle corner.
-
-None of the Practice pages are finished doctrine. Each one is a starting point, a move that worked here, written so you can pick it up, test it on your own block, and let it change shape in your hands.
-
-Read whatever you need. Start at the mural era. Start at the how-tos. This belongs to you too, so take what's useful and put it to work on your block.
+Start with the storefronts, or with the Bills, or wherever looks interesting.
 
 # THE STORY
 
@@ -49,67 +50,79 @@ Read whatever you need. Start at the mural era. Start at the how-tos. This belon
 
 `story-intro` · story · published
 
-Everything in *The Practice* came from somewhere. It came from ten years of putting things up around West Seattle, from 2016 to 2026, and watching what happened next.
+These lessons come from ten years of public propaganda in and around West Seattle. From 2016 to 2026 I put things out and watched what happened next.
 
-The pages in this section are that backstory: posters on poles, paint on government signs that had lost their purpose, a gas-station wall repainted a hundred times, an abandoned church handed over to the neighborhood. They run roughly in order, but the eras overlap and the dates are best guesses.
+This section tells that story as a rough and incomplete timeline of eras.
 
-You don't need to read them to use the strategies, but they're where the strategies come *from*. None of this is theoretical. Each one actually happened, on a corner you could go stand on.
+You don't need to read it to use the strategies, but it's where the strategies come *from*: the feet on the ground that turned into the lessons. If you want, come down memory lane with me! We start at the beginning, which I think is a pretty good place to start.
 
-## The Poster Era
+TODO: should we add stuff about the ultimate dream of this work? Metaphor of a living breathing animal known as West Seattle - with California as its spine. The idea was to wake this animal up and breathe life into it.
+
+and/or the metaphor of a one-sided relationship - unrequited love .
+
+[Could add images as we go down the page]
+
+## The Posters Era
 
 `02-poster-era` · story · published
 
-From 2016 until the world shut its doors in 2020, the work lived on poles and walls around West Seattle. Opaque messages. A single word. A reference only some would catch. Different corners took on different vibes, and old posters became the backdrop for the next ones, the message layered and re-layered, each version a foundation for whatever came next.
+From 2016 until COVID, it was posters. They went up on poles and walls around West Seattle, and each spot had its own vibe or theme.
 
-Nobody asked permission. That was always the idea: a porous, public message that says, quietly, someone was here, and you can be here too.
+Most were a single word or a phrase, or a nod to a musician that some people would get and most wouldn't. New posters went up over old ones, so a pole was never the same twice.
+
+Nobody asked permission. The point was to show that someone was here, and that you could be too.
 
 ## The Land-Use Sign Takeover
 
 `land-use-signs` · story · published
 
-Across from the McDonald's on the main drag, in front of West Seattle High School, a government "Land Use" sign stood doing nothing. Its official purpose had long since passed. The wooden board was there, weather-beaten and forgotten, still carrying all the authority of a bureaucratic notice and none of the content.
+The first one was across from the McDonald's, in front of West Seattle High School. It was a "Land Use" sign, the kind that announces a building project, and whatever it had announced was long over. Nobody had taken it down. So we painted on it.
 
-That was the first one.
+Between 2021 and 2023 we took over eight or nine of these signs around the neighborhood. The frame stayed: the posts, the format, the look of a city notice. The paint went inside it.
 
-Between 2021 and 2023, eight or nine of these signs around the neighborhood got repurposed as canvases. The official frame stayed (the mounting hardware, the institutional color, the format that says *this is authoritative*), but the art took over the space inside it. Government documentation that had stopped governing, handed back to the neighborhood.
+Painting a sign turned out to be a good way to meet people. The high-school sign brought the first collaborators, and over those years seven or eight people painted with us. Two of them did a lot.
 
-It turned out that painting on a derelict sign is a social act as much as an artistic one. Through this work we met and collaborated with seven or eight people; two of them ended up doing a lot. The sign at the high school brought the first collaborators. There's something about a surface that already looks official that makes people want to get involved. It feels legitimate, even when nobody sanctioned it.
+A sign that already looks official seems to make people more willing to join in, even though nobody approved it.
 
-That's the move: find the surfaces that have lost their function, and put something real in them.
+## Storefronts
 
-## The Gas Station Mural
+`storefronts` · story · published
 
-`gas-station-mural` · story · published
+TODO: this only talks about the gas station. We want to include:
 
-There's a wall on California Ave SW, on the side of a building owned by a gas station. From 2022 to 2025, that wall changed more than a hundred times. Painted and repainted, again and again. No version was precious. Each one was a foundation for the next.
+- gas station wall - changed many times
 
-The thing that mattered was who painted it. Across those years, more than two hundred people added something: a stroke, a letter, a design, a color they thought was missing. Some came with a plan. Most stumbled into it, walking past, seeing someone painting, picking up a brush. That was the idea. A wall that's visibly alive and unfinished is an invitation that doesn't need words.
+- rush hour building in junction - changed for a year.
 
-The mural kept moving because nothing about it said *finished*. When something looks done, people treat it as done. They walk past and don't touch it. But a wall that is clearly a conversation says *add something*. So they did.
+- southern end of california - tailor shop. - changed 10x times.
 
-"Thanks for doing that," a man said on the street one day. "It makes me feel like I live in a neighborhood."
+        - example kids painting flowers on 'PROM'
 
-Over a hundred turns from 2022 to 2025. Over two hundred people who can say they painted on California Ave SW. The wall is still there.
+- other seven-eleven
 
-Take a turn. Roll some color on and layer over what's already there. No version is precious.
+        - graffiti  - turned into a butterfly and that was contributed by many people.
+
+### The gas-station wall
+
+From 2022 to 2025 we kept a mural going on a wall on California Ave SW. The building belongs to a gas station. In those years the wall changed more than a hundred times. We painted it, painted over it, and painted it again.
+
+Over 200 people added something: a stroke, a letter, a design. A few came with a plan. Most just walked by, saw someone painting, and picked up a brush. A wall that's clearly unfinished doesn't need a sign asking for help.
+
+One day a man stopped on the street and said, "Thanks for doing that. It makes me feel like I live in a neighborhood."
+
+Take a turn. Pick a color and roll it over whatever's there.
 
 `[[interactive: mural-wall]]`
 
-## The Admiral Church
+## Random Encounters
 
-`admiral-church` · story · published
+`randoms` · story · draft
 
-At California Ave SW and SW Hill Street there is an Admiral-neighborhood church that sat abandoned. In 2025, we became its custodian.
+TODO
 
-A church is a building that already knows how to hold a community. It has the architecture for it: the gathering space, the light, the acoustics. What it didn't have was a community, so we brought one.
+  - coffee mug
 
-We've hosted art events and music events and other reasons to show up. We've collaborated with others who wanted to use the space in their own ways: vintage clothing sales, gatherings of people who needed a room and a reason. The space is porous, the same way the posters and murals were: it doesn't dictate what happens inside it, it just makes something possible.
-
-The community responded. One person called it a "beautiful thing." A church that had been closed is open again, not for the old congregation but for the neighborhood around it.
-
-None of this is really about churches. Take any space that has lost its function and give it back, and the same thing happens. The building already knows what it's for. You just have to unlock the door.
-
-Here's a puppet for the empty stage. Move it to look around, press and hold to give it something to say.
+  - big cardboard letters - in chainlink fence "social infrastructure is our best ballast". collaboration with cleaner Alki.
 
 `[[interactive: hand-puppet]]`
 
@@ -119,87 +132,63 @@ Here's a puppet for the empty stage. Move it to look around, press and hold to g
 
 `practice-intro` · practice · published
 
-This is the part you can take with you.
+This is the part you can take with you, expand and make your own.
 
-Each page here is a single strategy, a *pattern* for doing public propaganda: how to find a surface, how to keep it alive, how to handle the people who want it gone. Some are lessons, some are step-by-step how-tos, some are principles to keep in your pocket. None of them are abstract. Every one is earned by a specific moment on a specific West Seattle corner.
+Each page is one strategy, a *pattern* for doing public propaganda. Some are stories, some are step-by-step how-tos, and some are principles to keep in your pocket. Every one comes from a specific moment on a specific West Seattle corner.
 
-None of these are finished doctrine. Each is a starting point: take the move, test it on your own block, and let it change shape in your hands.
-
-A few entries are still being written (marked *soon*). The list will keep growing. Take what's useful to your own block, and leave the rest.
-
-## How to Battle Bills
-
-`04-dealing-with-bills` · practice · published
-
-One poster location sat near an apartment where a man we'll call "Bill" lived. Bill did not like art. Every art poster went up; Bill was quick to tear it down. Ordinary flyers were left untouched. The art really bothered him.
-
-One day a mother and child added their own poster: "Who gives you the right to tear down art?" A friend photographed it before Bill, predictably, tore it down, then re-posted the photo, bordered in blue painter's tape, and photographed that. Bill tore it down again. The pattern continued, the original message getting smaller and smaller inside its accumulating borders of blue tape.
-
-The fight for power and control happens at every level. Bills are in the world. They can be confronted. Battling Bills takes perseverance. It takes patience. It takes fearlessness. Most of all, it takes whimsy, the one weapon Bills are never prepared for.
-
-## Wear the Official Costume
-
-`wear-the-official-costume` · practice · published
-
-A government "Land Use" sign carries a very specific kind of authority. It says: *something official is being communicated here. Pay attention.* Most people walking past a Land Use sign slow down slightly, even if they don't know why. The frame does work even when the content has gone stale.
-
-That's the costume.
-
-The derelict Land Use sign in front of West Seattle High School, across from the McDonald's, still had its mounting hardware, its institutional coloring, all the visual grammar that says *city document*. What it no longer had was any actual city business. So we painted on it.
-
-The official frame didn't disappear. It stayed and kept doing its quiet work: making people look, making them feel like this was sanctioned, making them take it seriously. The art just replaced the government notice inside it.
-
-You don't need permission to wear the costume. Official form is public domain. A civic-looking typeface, a bureaucratic format, the confident layout of a notice: it's all there for the taking, your neighbors already read it as legitimate, and it will carry whatever message you put inside it.
-
-Find the form that already has authority. Put your content in it.
+None of it is a rulebook. Each page is a starting point: try the move on your own block and let it change shape in your hands. The idea is to mix and match and find what works for you and your community.
 
 ## Find What Can Be Taken Over
 
 `find-what-can-be-taken-over` · practice · published
 
-A consistent pattern runs across the last ten years of this work in West Seattle: a derelict "Land Use" sign in front of the high school, a gas-station wall on California Ave SW, boarded-up businesses, an abandoned church. None of these were blank canvases in any gallery sense. All of them were available.
+Look back over the last ten years and the spots have something in common: an old land-use sign, a gas-station wall on California Ave SW, boarded-up businesses, an empty church. None of them were meant for art. All of them were available.
 
-Here's what makes a surface available:
+Here are some tips on finding surfaces ready for you to adopt.
 
-**It has lost its function.** A sign that no longer signs anything. A wall that advertises nothing. A building no one is using. If a surface is actively doing its intended job, it is being watched and defended. If it has been forgotten, there's room to work.
+**It has lost its function.** A sign that doesn't announce anything anymore. A wall with nothing on it. A building nobody uses. If something is still doing its job, someone is keeping an eye on it. If it's been forgotten, there's room.
 
-**Nobody is defending it.** This is related but different. A surface might be technically in use and still undefended: a pole with one old flyer that's been there for three years. Walk your block. Notice what's been there unchanged for a long time. That's where the room is.
+**Nobody is defending it.** Something can be in use and still undefended, like a pole with the same old flyer on it for years. Walk your block and notice what hasn't changed in a long time.
 
-**It has a public sightline.** A canvas no one sees is just a canvas. The corner where people wait, the wall on the route everyone takes, the sign at the intersection everyone passes: those are the ones that do the work.
+**People can see it.** Art nobody sees doesn't start anything. Look for the corner where people wait, the wall everyone walks past, the sign at the busy intersection.
 
-One honest note: this sits at the renegade end of the spectrum. What we're describing is not sanctioned tactical urbanism, which more often involves permits and government partners. That work is valid; it's just not this. Name where you sit on the spectrum. It's part of the honesty.
+## The Drawbacks of Permission
 
-## Keep It Moving
+`drawbacks-of-permission` · practice · draft
 
-`keep-it-moving` · practice · published
+If you're given permission, that permission can be taken away.
 
-The gas-station wall on California Ave SW turned more than a hundred times in two years. Painted and repainted, again and again. No version was the final version. Old layers showed through new ones; a color from six months ago surfaced again under a fresh coat. The history of the wall was in the wall.
+Working without it gets more complicated. If you've already asked someone and they say stop, you're obligated by courtesy to stop. But if you never had that conversation and something gets in your way, the path around it can be more flexible.
 
-This only works if nothing is precious.
+Ideally, with public spaces and reuse, there's no one to ask anyway.
 
-The failure mode of any public art practice is the moment the work starts to feel important enough to protect. Once you're defending a specific version of something, you've stopped making it. The whole energy shifts from *adding* to *preserving*, and preserving isn't why you're here.
+*To write: the Rush Hour building (it had already moved out, and we could have asked, but there was danger in that); the coffee mug, where asking led to people trying to guide and control it; other egos trying to take over the narrative for their own ends.*
 
-Posters from the early era got layered over with new posters. Sometimes the old message was still visible underneath, becoming context and texture for whatever came next. The stack is the record. The newest thing on top doesn't erase what was there; it stands on it.
+## Porous is Important
 
-Keep turning the wall. Put up a new poster. Paint over the one that's done its job. The work breathes by being redone, and a surface that's visibly in motion is an invitation to anyone watching: *this is still going, you can still get in.*
+`porous` · practice · published
 
-Nothing is precious. Everything is a foundation.
+Sometimes all you need is a single word. A phrase. A nod to a musician that some people will catch and others won't. The posters never explained themselves.
 
-## Keep It Porous
+Prescriptiveness limits porousness. A message that explains everything leaves nothing for anyone else to add. A word on a pole, with no explanation, makes people stop and work out what it means to them. Sometimes they tell someone else what they decided.
 
-`keep-it-porous` · practice · published
+A lot of times I've gone out with a word or phrase in my mind, and once the first letter goes up, it starts to look wrong. That's a good thing. I start thinking in the moment, and it gives me a reason to talk to people. The shapes and sounds of the words end up driving the bus. Sometimes I know how people will take it, but often it's about the mouthfeel. With other kinds of art, it's the shape or the style rather than what's literally shown.
 
-The propaganda from the poster era was opaque. A single word. A phrase. A reference to a musician or a topic that some people would catch and others wouldn't. Nothing explained itself.
+The point is that anyone who's open to a message can take it and make it their own. Think of them as public tarot cards, which anyone can use to write their past, present or future.
 
-It looks like a failure to communicate. It was actually the strategy.
+## Turn, Turn, Turn
 
-A message that is too complete doesn't leave room for the neighborhood to finish it. An explanation shuts down the conversation before it starts. But a word on a wall, just a word, unexplained, makes people stop and interpret. They bring what they know. They make it mean something for themselves. And then, sometimes, they tell someone what they thought it meant.
+`turn` · practice · published
 
-People collected their interpretations of the posters the way they read tarot cards: finding personal meaning in something that was never about them specifically, and was therefore available to be about all of them. A phrase on a pole becomes a neighborhood Rorschach. The wall holds the question; the neighborhood provides the answers.
+The gas-station wall changed more than a hundred times. No version was the last one. Old layers showed through new ones, so the wall kept its own history.
 
-That is the whole move. The object (the poster, the letter on the mural, the message on the sign) is just the occasion. The conversation it starts is the artwork. You keep it porous so the conversation can get in.
+That only works if nothing is precious.
 
-Spartan is not lazy. Spartan is an invitation.
+Once the work feels important enough to protect, you stop making it and start guarding it. Guarding isn't why you're out there.
+
+The posters worked the same way. New ones went up over old ones, and sometimes the old message still showed underneath. Nothing got erased. It just became the backdrop for what came next.
+
+So keep going. Put up a new poster. Paint over the one that's done its job. A wall that keeps changing tells everyone walking by that it's still going, and that they can still join in.
 
 ## Hand Over the Brush
 
@@ -225,14 +214,64 @@ Spartan is not lazy. Spartan is an invitation.
 
 *To write: the poster-pole layering / a specific exchange.*
 
-## Win Over the Gatekeepers
+## The Yelling Man
 
-`win-over-gatekeepers` · practice · draft
+`yelling-man` · practice · draft
 
-*To write: the church letters; the permitting/land-use beat; 'west seattle needs its own land trust'. Source: docs/01_mandate.md raw notes.*
+*Raw Notes:*
+
+*Example: guy at sky printing. Example:*
+
+*Takes a few minutes for affability to sink in. Allow them to leave and come back. Don't ratchet up*
+
+## How to Battle “Bills”
+
+`dealing-with-bills` · practice · published
+
+There are other kinds of aggression you might run into. One of the most insidious is people who destroy art just to destroy it.
+
+One of our poster spots was a pole near an apartment building where a friend lived. A man we called "Bill" lived there too. Bill did not like art. Every art poster that went up, Bill tore down, and fast. Regular flyers he left alone.
+
+One day a mother and her kid added a poster of their own: "Who gives you the right to tear down art?" Our friend took a photo of it before Bill, predictably, tore it down.
+
+Then our friend printed the photo, framed it in blue painter's tape, put it up on the pole and took a photo of that. Bill tore it down. So our friend did it again. Each round, the original poster got smaller inside more rings of blue tape.
+
+Bills are everywhere. The fight over who controls a place happens at every level, even on a telephone pole. You can push back. It takes perseverance and patience. It takes fearlessness. Most of all, it takes whimsy, which Bills never see coming.
+
+Don't be a Bill.
 
 ## Document That You Exist
 
 `document-that-you-exist` · practice · draft
 
 *To write: the documentation practice; collecting interpretations. Source: docs/01_mandate.md raw notes.*
+
+## Reclaiming Optimism
+
+`reclaiming-optimism` · practice · draft
+
+*To write: Something about how capitalism and commercialism has destroyed the average American’s connection to optimism.*
+
+*Story - watching TV while exercising at the YMCA Father takes son to game. So poignant! So touching!*
+
+*“best things in life are free, for everything else there's Mastercard”*
+
+*Rage filling realization that your emotions have been usurped in the service of someone trying to increase your debt!*
+
+*Quote: This work is unabashed optimism with no additional strings attached.*
+
+## TODO: Other Ideas to Explore
+
+Some other ideas to explore:
+
+Games | workshop style
+
+- Workshop games that people could engage in.
+
+  - Write something on a piece of paper.
+
+- Yelling man comes and you keep it cool
+
+- Put up a sticky note and get a treat (smile, wink)
+
+Note: this could be a whole new section - taking some of the ‘practice’ and turning it into games TO practice ;)

@@ -18,7 +18,7 @@ const { part, theme } = Astro.props;
 const isNew = theme === 'neighborly';
 const base = import.meta.env.BASE_URL;
 
-const SAMPLE = 'keep-it-moving';
+const SAMPLE = 'turn';
 const all = await getCollection('manual');
 const navEntries: NavEntry[] = all.map((e) => ({
   slug: e.id,

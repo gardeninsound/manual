@@ -9,26 +9,18 @@ tags: ["land-use", "history", "2021"]
 summary: "Painting on government signs that had lost their function, starting with the derelict sign at West Seattle High School."
 ---
 
-Across from the McDonald's on the main drag, in front of West Seattle High
-School, a government "Land Use" sign stood doing nothing. Its official purpose
-had long since passed. The wooden board was there, weather-beaten and forgotten,
-still carrying all the authority of a bureaucratic notice and none of the
-content.
+The first one was across from the McDonald's, in front of West Seattle High
+School. It was a "Land Use" sign, the kind that announces a building project,
+and whatever it had announced was long over. Nobody had taken it down. So we
+painted on it.
 
-That was the first one.
+Between 2021 and 2023 we took over eight or nine of these signs around the
+neighborhood. The frame stayed: the posts, the format, the look of a city
+notice. The paint went inside it.
 
-Between 2021 and 2023, eight or nine of these signs around the neighborhood
-got repurposed as canvases. The official frame stayed (the mounting hardware,
-the institutional color, the format that says *this is authoritative*), but the
-art took over the space inside it. Government documentation that had stopped
-governing, handed back to the neighborhood.
+Painting a sign turned out to be a good way to meet people. The high-school sign
+brought the first collaborators, and over those years seven or eight people
+painted with us. Two of them did a lot.
 
-It turned out that painting on a derelict sign is a social act as much as an
-artistic one. Through this work we met and collaborated with seven or eight
-people; two of them ended up doing a lot. The sign at the high school brought
-the first collaborators. There's something about a surface that already looks
-official that makes people want to get involved. It feels legitimate, even when
-nobody sanctioned it.
-
-That's the move: find the surfaces that have lost their function, and put
-something real in them.
+A sign that already looks official seems to make people more willing to join in,
+even though nobody approved it.

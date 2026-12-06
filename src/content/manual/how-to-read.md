@@ -5,29 +5,16 @@ section: foundations
 order: 20
 type: principle
 tags: ["orientation", "how-to-read"]
-summary: "Two axes: the story it came from, and the practice you can take with you, plus how to dip in anywhere."
+summary: "Two parts: where this came from, and how to do it yourself. Start anywhere."
 ---
 
-This manual is not meant to be read front to back. Think of it less like a
-textbook and more like the *Whole Earth Catalog*: a curated collection of
-things worth knowing, organized so you can dip in anywhere and still find
-something useful.
+You don't have to read this front to back. Dip in wherever you like.
 
-There are two axes.
+It has two parts. **The Story** covers ten years of work in West Seattle:
+posters on poles, paint on old government signs, and storefront walls painted
+over again and again. Read it for where all of this came from.
 
-**The Story** traces ten years of work in West Seattle. It runs from poles and
-walls in the poster era to derelict government signs, a gas-station wall painted
-and repainted over a hundred times, and an abandoned church. Read these pages
-for context: why any of this started, what happened, and what each era taught.
+**The Practice** is how to do it yourself. Each page is one strategy, and each
+one comes from something that actually happened on a West Seattle corner.
 
-**The Practice** is the transferable part: strategies, patterns, and lessons you
-can carry to your own block or corner or community. Each Practice entry has a
-kind (*lesson*, *story*, *how-to*, or *principle*), and every one is earned by
-something that actually happened on a specific West Seattle corner.
-
-None of the Practice pages are finished doctrine. Each one is a starting point,
-a move that worked here, written so you can pick it up, test it on your own
-block, and let it change shape in your hands.
-
-Read whatever you need. Start at the mural era. Start at the how-tos. This
-belongs to you too, so take what's useful and put it to work on your block.
+Start with the storefronts, or with the Bills, or wherever looks interesting.

@@ -2,35 +2,27 @@
 title: "Find What Can Be Taken Over"
 chapter: "The Practice"
 section: practice
-order: 230
+order: 210
 era: land-use
 type: how-to
 tags: ["surfaces", "how-to", "psychogeography"]
 summary: "How to spot a canvas: surfaces that have lost their function and corners nobody is defending."
 ---
 
-A consistent pattern runs across the last ten years of this work in West
-Seattle: a derelict "Land Use" sign in front of the high school, a gas-station
-wall on California Ave SW, boarded-up businesses, an abandoned church. None of
-these were blank canvases in any gallery sense. All of them were available.
+Look back over the last ten years and the spots have something in common: an old
+land-use sign, a gas-station wall on California Ave SW, boarded-up businesses,
+an empty church. None of them were meant for art. All of them were available.
 
-Here's what makes a surface available:
+Here are some tips on finding surfaces ready for you to adopt.
 
-**It has lost its function.** A sign that no longer signs anything. A wall that
-advertises nothing. A building no one is using. If a surface is actively doing
-its intended job, it is being watched and defended. If it has been forgotten,
-there's room to work.
+**It has lost its function.** A sign that doesn't announce anything anymore. A
+wall with nothing on it. A building nobody uses. If something is still doing its
+job, someone is keeping an eye on it. If it's been forgotten, there's room.
 
-**Nobody is defending it.** This is related but different. A surface might be
-technically in use and still undefended: a pole with one old flyer that's been
-there for three years. Walk your block. Notice what's been there unchanged for
-a long time. That's where the room is.
+**Nobody is defending it.** Something can be in use and still undefended, like a
+pole with the same old flyer on it for years. Walk your block and notice what
+hasn't changed in a long time.
 
-**It has a public sightline.** A canvas no one sees is just a canvas. The
-corner where people wait, the wall on the route everyone takes, the sign at
-the intersection everyone passes: those are the ones that do the work.
-
-One honest note: this sits at the renegade end of the spectrum. What we're
-describing is not sanctioned tactical urbanism, which more often involves
-permits and government partners. That work is valid; it's just not this. Name
-where you sit on the spectrum. It's part of the honesty.
+**People can see it.** Art nobody sees doesn't start anything. Look for the
+corner where people wait, the wall everyone walks past, the sign at the busy
+intersection.

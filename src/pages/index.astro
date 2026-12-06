@@ -27,18 +27,15 @@ const first = buildToc(navEntries)[0];
     {first && <a class="btn" href={`${base}${first.slug}/`}>Start reading →</a>}
     <div class="overview">
       <p>This is a field guide to <strong>public propaganda</strong>, the artist's
-      kind, made with a sly smile. Forget the propaganda of states; this is
-      messages put into shared space to pull a neighborhood into making itself:
-      posters on poles, paint on derelict signs, a wall that gets painted over a
-      hundred times.</p>
-      <p>It comes out of ten years of this work in West Seattle, but it is written
+      kind, made with a sly smile: posters on poles, paint on derelict signs, and a
+      wall that got painted over a hundred times. It's about putting messages into
+      shared space that get a neighborhood making things together.</p>
+      <p>It comes out of ten years of this work in West Seattle, but it's written
       for <strong>you</strong>: a neighbor, a casual activist, anyone who wants to
-      take ownership of where they live and give other people skin in the game
-      too. The corner already belongs to the neighborhood; this is how to act
-      like it.</p>
-      <p>Read it however you like. <em>The Story</em> is where the work came from.
-      <em>The Practice</em> is how to do it. Each lesson is earned by something
-      that actually happened on a specific corner.</p>
+      make the place they live a bit better and get other people in on it too. The
+      corner already belongs to the neighborhood. This is how to act like it.</p>
+      <p><em>The Story</em> is where it came from. <em>The Practice</em> is how to
+      do it. Read them in any order.</p>
     </div>
     {groups.map((g, gi) => (
       <section class:list={['contents-group', `g${gi % 3}`]}>

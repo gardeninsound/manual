@@ -5,19 +5,16 @@ section: practice
 order: 200
 type: principle
 tags: ["intro", "practice"]
-summary: "The heart of the manual: transferable strategies for doing this work, each one earned by something that actually happened."
+summary: "Strategies you can take to your own block, mix and match, and make your own."
 ---
 
-This is the part you can take with you.
+This is the part you can take with you, expand and make your own.
 
-Each page here is a single strategy, a *pattern* for doing public propaganda:
-how to find a surface, how to keep it alive, how to handle the people who want
-it gone. Some are lessons, some are step-by-step how-tos, some are principles to
-keep in your pocket. None of them are abstract. Every one is earned by a
-specific moment on a specific West Seattle corner.
+Each page is one strategy, a *pattern* for doing public propaganda. Some are
+stories, some are step-by-step how-tos, and some are principles to keep in your
+pocket. Every one comes from a specific moment on a specific West Seattle
+corner.
 
-None of these are finished doctrine. Each is a starting point: take the move,
-test it on your own block, and let it change shape in your hands.
-
-A few entries are still being written (marked *soon*). The list will keep
-growing. Take what's useful to your own block, and leave the rest.
+None of it is a rulebook. Each page is a starting point: try the move on your
+own block and let it change shape in your hands. The idea is to mix and match
+and find what works for you and your community.

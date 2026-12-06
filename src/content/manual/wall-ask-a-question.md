@@ -2,7 +2,7 @@
 title: "Make a Wall Ask a Question"
 chapter: "The Practice"
 section: practice
-order: 280
+order: 270
 era: mural
 type: how-to
 tags: ["participation", "invitation", "mural"]

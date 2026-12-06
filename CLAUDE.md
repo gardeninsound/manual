@@ -55,7 +55,7 @@ npm run pdf      # zine PDF → print/manual.pdf
 
 **Files:** `src/content/manual/*.md` or `*.mdx` (use MDX when embedding components).
 
-**Filenames:** descriptive kebab-case slugs — e.g. `keep-it-moving.md`. No numeric
+**Filenames:** descriptive kebab-case slugs — e.g. `turn.md`. No numeric
 prefix required; ordering is driven by `order` frontmatter.
 
 ### Full frontmatter schema
@@ -180,11 +180,14 @@ When asked to **"pull in the latest from the manual doc"**:
 
 ## Voice & house rules
 
+**Voice guide:** `docs/voice.md` — Mike's voice, what makes prose sound generated, and
+which page owns which story. Read it before writing or editing any page.
+
 - **First person** — "we" where the existing pages use it.
 - **Specific over abstract** — every lesson must be earned by a real, named West Seattle
   moment (a corner, a sign, a wall, a date).
 - **Official-looking but whimsical** — match the tone of `docs/01_mandate.md` and
-  `src/content/manual/04-dealing-with-bills.md`.
+  `src/content/manual/dealing-with-bills.md`.
 - **Non-partisan** — method and craft, not campaigns or parties.
 - **Facts only from** `docs/01_mandate.md` and `docs/research/`. If a scaffold page
   needs detail that isn't in those files, it stays a draft stub — do not invent Mike's

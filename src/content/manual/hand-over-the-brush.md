@@ -2,7 +2,7 @@
 title: "Hand Over the Brush"
 chapter: "The Practice"
 section: practice
-order: 260
+order: 250
 type: how-to
 tags: ["collaboration", "participation"]
 summary: "Getting people past 'what if I mess it up' and into the work: the fear, and how collaboration breaks it down."
