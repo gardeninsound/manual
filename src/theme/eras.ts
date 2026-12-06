@@ -27,3 +27,15 @@ export function eraVars(era?: Era): Record<string, string> {
     '--accent-2': p.accent2,
   };
 }
+
+const labels: Record<Era, string> = {
+  poster: 'Poster era',
+  'land-use': 'Land-use signs',
+  mural: 'Gas-station mural',
+  church: 'Admiral Church',
+};
+
+/** Human-readable name for an era, e.g. for the era badge on a page. */
+export function eraLabel(era: Era): string {
+  return labels[era];
+}

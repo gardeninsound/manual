@@ -8,28 +8,48 @@
 <style>
   .prose-body :global(h2) {
     font-family: var(--font-display);
+    font-weight: 800;
     font-size: var(--text-step-3);
-    line-height: 1.05;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     margin: 1.6em 0 0.4em;
   }
   .prose-body :global(h3) {
     font-family: var(--font-display);
-    font-size: var(--text-step-1);
-    margin: 1.4em 0 0.3em;
+    font-weight: 700;
+    font-size: var(--text-step-2);
+    line-height: 1.15;
+    margin: 1.4em 0 0.4em;
   }
   .prose-body :global(p) {
-    margin: 0 0 1em;
+    margin: 0 0 1.1em;
     max-width: 62ch;
   }
   .prose-body :global(a) {
-    color: var(--accent-2);
-    text-underline-offset: 2px;
+    color: var(--ink);
+    text-decoration: underline wavy var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .prose-body :global(a:hover) { background: var(--highlight); }
+  .prose-body :global(mark) {
+    background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+    color: inherit;
+    padding: 0 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .prose-body :global(blockquote) {
-    border-left: 3px solid var(--accent);
-    margin: 1.2em 0;
-    padding-left: 1em;
-    font-style: italic;
-    color: var(--ink-2);
+    margin: 1.4em 0;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--ground);
   }
+  .prose-body :global(blockquote p:last-child) { margin-bottom: 0; }
+  .prose-body :global(ul),
+  .prose-body :global(ol) { padding-left: 1.3em; max-width: 60ch; }
+  .prose-body :global(li) { margin: 0.3em 0; }
+  .prose-body :global(li::marker) { color: var(--accent); font-weight: 700; }
 </style>

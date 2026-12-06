@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { eraVars, ERAS, type Era } from './eras';
+import { eraVars, eraLabel, ERAS, type Era } from './eras';
 
 describe('eras', () => {
   it('exposes the four eras', () => {
@@ -19,5 +19,10 @@ describe('eras', () => {
 
   it('returns an empty override when era is undefined', () => {
     expect(eraVars(undefined)).toEqual({});
+  });
+
+  it('every era has a human label', () => {
+    for (const e of ERAS) expect(eraLabel(e)).toMatch(/\S/);
+    expect(eraLabel('mural')).toBe('Gas-station mural');
   });
 });

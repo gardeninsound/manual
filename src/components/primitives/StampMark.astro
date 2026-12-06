@@ -1,24 +1,38 @@
 ---
+// A round sticker slapped on the page, e.g. "Coming soon!" or "Try this!".
 interface Props {
   label: string;
   angle?: number;
+  size?: 'small' | 'large';
 }
-const { label, angle = -9 } = Astro.props;
+const { label, angle = -8, size = 'large' } = Astro.props;
 ---
-<span class="stamp" style={`transform: rotate(${angle}deg)`}>{label}</span>
+<span class:list={['sticker', size]} style={`--angle: ${angle}deg`}>{label}</span>
 
 <style>
-  .stamp {
-    display: inline-block;
-    border: 2.5px solid var(--stamp);
-    color: var(--stamp);
-    padding: 4px 9px;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: var(--text-step--1);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  .sticker {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--highlight);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow);
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    text-align: center;
+    padding: 0.5rem;
+    transform: rotate(var(--angle));
     opacity: var(--stamp-opacity);
-    border-radius: 3px;
+    animation: slap 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  .large { width: 6.5rem; height: 6.5rem; font-size: var(--text-step-0); }
+  .small { width: 5rem; height: 5rem; font-size: var(--text-step--1); }
+  @keyframes slap {
+    from { transform: rotate(calc(var(--angle) - 12deg)) scale(1.5); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticker { animation: none; }
   }
 </style>

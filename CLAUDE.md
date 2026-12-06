@@ -150,6 +150,9 @@ When asked to **"pull in the latest from the manual doc"**:
 | `--ink-2` | secondary / muted text |
 | `--accent` | primary accent |
 | `--accent-2` | secondary accent |
+| `--highlight` | highlighter / sticker fill |
+| `--shadow` | chunky offset shadow for cards and buttons |
+| `--radius` | corner radius for cards and blockquotes |
 | `--font-display` | display / heading typeface |
 | `--font-mono` | monospace / kicker typeface |
 | `--text-step-*` | fluid type scale steps (e.g. `--text-step-0`, `--text-step--1`) |

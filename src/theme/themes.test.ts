@@ -1,11 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { themes, themeVars, DEFAULT_THEME, type ThemeName } from './themes';
 
-const ALL: ThemeName[] = ['agitprop', 'defaced'];
+const ALL: ThemeName[] = ['agitprop', 'defaced', 'neighborly'];
 
 describe('themes', () => {
-  it('default theme is agitprop', () => {
-    expect(DEFAULT_THEME).toBe('agitprop');
+  it('default theme is neighborly', () => {
+    expect(DEFAULT_THEME).toBe('neighborly');
+  });
+
+  it('themeVars emits the neighborly highlight', () => {
+    expect(themeVars('neighborly')['--highlight']).toBe('#ffd84d');
   });
 
   it('themeVars emits the agitprop accent', () => {

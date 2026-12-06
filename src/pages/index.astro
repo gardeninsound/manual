@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { groupBySection, type NavEntry } from '../content/nav';
+import { buildToc, groupBySection, type NavEntry } from '../content/nav';
 
 const entries = await getCollection('manual');
 const navEntries: NavEntry[] = entries.map((e) => ({
@@ -14,15 +14,17 @@ const navEntries: NavEntry[] = entries.map((e) => ({
 }));
 const groups = groupBySection(navEntries);
 const base = import.meta.env.BASE_URL;
+const first = buildToc(navEntries)[0];
 ---
 <BaseLayout
   title="Manual for Public Propaganda"
   description="A field guide to public propaganda: claiming a small corner of shared space as the neighborhood's own, and making it better for everyone."
 >
   <main class="home">
-    <p class="formno font-mono">FORM 1-A · FILE NO. 0034 · WEST SEATTLE</p>
-    <h1 class="font-display">Manual for<br />Public Propaganda</h1>
+    <p class="kicker">A neighborhood field guide · West Seattle</p>
+    <h1>Manual for <span class="hl">Public Propaganda</span></h1>
     <p class="lede">A field guide to taking over a small corner of the world: how to make it better for everyone and keep it moving forward.</p>
+    {first && <a class="btn" href={`${base}${first.slug}/`}>Start reading →</a>}
     <div class="overview">
       <p>This is a field guide to <strong>public propaganda</strong>, the artist's
       kind, made with a sly smile. Forget the propaganda of states; this is
@@ -38,15 +40,15 @@ const base = import.meta.env.BASE_URL;
       <em>The Practice</em> is how to do it. Each lesson is earned by something
       that actually happened on a specific corner.</p>
     </div>
-    {groups.map((g) => (
-      <section class="contents-group">
+    {groups.map((g, gi) => (
+      <section class:list={['contents-group', `g${gi % 3}`]}>
         <h2 class="section-head">{g.label}</h2>
         <ol class="contents">
           {g.entries.map((e) => (
-            <li>
+            <li class:list={{ 'is-draft': e.status === 'draft' }}>
               <a href={`${base}${e.slug}/`}>
-                <span class="ch">{e.chapter}</span>
-                <span class="ti">{e.title}{e.status === 'draft' && <span class="soon">soon</span>}</span>
+                <span class="ti">{e.title}</span>
+                {e.status === 'draft' && <span class="soon">soon</span>}
               </a>
             </li>
           ))}
@@ -57,65 +59,110 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
-  .home { max-width: 60ch; margin: 0 auto; padding: 4rem 1.5rem; }
-  .formno {
+  .home { max-width: 62rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+  .home > .kicker, .home > h1, .home > .lede, .home > .btn, .overview { max-width: 40rem; }
+  .kicker {
+    font-weight: 700;
     font-size: var(--text-step--1);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-2);
+    color: var(--accent-2);
+    margin: 0 0 0.5rem;
   }
   .home h1 {
     font-family: var(--font-display);
+    font-weight: 800;
     font-size: var(--text-step-4);
-    line-height: 0.92;
-    color: var(--accent);
-    margin: 0.4rem 0 1rem;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
   }
-  .lede { font-size: var(--text-step-1); max-width: 48ch; }
-  .contents { list-style: none; padding: 0; margin: 2.5rem 0 0; }
-  .contents li { border-top: 1px solid var(--ink-2); }
+  .hl {
+    background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+    padding: 0 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .lede { font-size: var(--text-step-1); line-height: 1.45; color: var(--ink-2); margin: 0 0 1.5rem; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--ground);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.6rem 1.3rem;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+  .btn:hover { transform: translate(-1px, -2px); }
+  .overview { margin: 2.5rem 0 1rem; }
+  .overview p { margin: 0 0 1rem; }
+
+  .section-head {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-step-2);
+    margin: 3rem 0 1.25rem;
+  }
+  .contents {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+  .contents li { --tilt: -1deg; }
+  .contents li:nth-child(2n) { --tilt: 1.2deg; }
+  .contents li:nth-child(3n) { --tilt: -0.4deg; }
   .contents a {
+    position: relative;
     display: flex;
-    gap: 1rem;
-    align-items: baseline;
-    padding: 0.9rem 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    height: 100%;
+    min-height: 7.5rem;
+    padding: 1.1rem 1rem 0.9rem;
     text-decoration: none;
     color: var(--ink);
+    background: var(--ground);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transform: rotate(var(--tilt));
+    transition: transform 0.2s ease;
   }
-  .contents a:hover .ti { color: var(--accent); }
-  .ch {
-    font-family: var(--font-mono);
-    font-size: var(--text-step--1);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-2);
-    flex: 0 0 9rem;
+  .g0 a { border-top: 10px solid var(--accent-2); }
+  .g1 a { border-top: 10px solid var(--accent); }
+  .g2 a { border-top: 10px solid var(--highlight); }
+  .contents a::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 3.2rem;
+    height: 1rem;
+    transform: translateX(-50%) rotate(-3deg);
+    background: var(--highlight);
+    opacity: 0.75;
   }
-  .ti { font-family: var(--font-display); font-size: var(--text-step-1); }
-  .overview { margin: 2rem 0 1rem; }
-  .overview p { font-size: var(--text-step-0); line-height: 1.55; margin: 0 0 1rem; }
-  .section-head {
-    font-family: var(--font-mono);
-    font-size: var(--text-step--1);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-    margin: 2.5rem 0 0.5rem;
-  }
-  .contents-group .contents { margin: 0; }
+  .contents a:hover { transform: rotate(0deg) translateY(-3px); }
+  .ti { font-family: var(--font-display); font-weight: 700; font-size: var(--text-step-1); line-height: 1.15; }
+  .is-draft a { border-style: dashed; box-shadow: none; color: var(--ink-2); }
   .soon {
-    display: inline-block;
-    margin-left: 0.5rem;
-    color: var(--ink-2);
-    font-family: var(--font-mono);
-    font-size: var(--text-step--1);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    vertical-align: 0.15em;
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--highlight);
+    color: var(--ink);
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
   }
-  @media (max-width: 800px) {
-    .contents a { flex-direction: column; gap: 0.2rem; padding: 1rem 0; }
-    .ch { flex: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .contents a { transition: none; }
+    .btn:hover { transform: none; }
+    .contents a:hover { transform: rotate(var(--tilt)); }
   }
 </style>

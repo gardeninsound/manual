@@ -1,0 +1,151 @@
+---
+// Design-system lab: status quo (agitprop) vs new (neighborly), part by part.
+// Toggle between one look at a time or both side by side. Not linked from the nav.
+// The site loads the new faces; the status-quo column still needs the old ones.
+import '@fontsource/archivo-black';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/600.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DsPart, { type Part } from '../../components/lab/DsPart.astro';
+
+const rows: { part: Part; title: string; note: string }[] = [
+  { part: 'type', title: 'Type', note: 'Mono labels in caps go away. One friendly sans for body and labels; a rounder display face with more breathing room.' },
+  { part: 'color', title: 'Color', note: 'Warmer, lighter ground. A highlighter yellow joins the set; era colors stay.' },
+  { part: 'hero', title: 'Home hero', note: 'The form number becomes a plain label. One clear button to start.' },
+  { part: 'contents', title: 'Home contents', note: 'A ruled list with chapter labels becomes poster cards, colored by section. Drafts are dashed.' },
+  { part: 'page-head', title: 'Page header', note: 'Kicker drops the type ("principle"). The summary moves up as a lede, with an era badge. Draft stamp becomes a sticker.' },
+  { part: 'nav', title: 'Nav rail', note: 'Sentence case, body size, current page as a pill.' },
+  { part: 'prose', title: 'Reading: a real page', note: 'The body of "Keep It Moving", rendered as-is.' },
+  { part: 'kit', title: 'Prose components', note: 'Sub-heading, highlight, link, blockquote, pull quote, button and stamp.' },
+  { part: 'pagination', title: 'Prev / next', note: 'Small mono links become two big buttons.' },
+];
+---
+<BaseLayout title="Lab · Design system">
+  <header class="bar">
+    <div class="bar-inner">
+      <div>
+        <p class="bar-kicker">Lab</p>
+        <h1 class="bar-title">Design system: status quo vs new</h1>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Which look to show">
+        <button role="radio" data-mode="now">Status quo</button>
+        <button role="radio" data-mode="new">New</button>
+        <button role="radio" data-mode="both">Side by side</button>
+      </div>
+    </div>
+    <nav class="jump" aria-label="Jump to part">
+      {rows.map((r) => <a href={`#${r.part}`}>{r.title}</a>)}
+    </nav>
+  </header>
+
+  <main class="ds">
+    <div class="col-heads">
+      <p class="col-now">Status quo · agitprop</p>
+      <p class="col-new">New · neighborly</p>
+    </div>
+    {rows.map((r) => (
+      <section class="row" id={r.part}>
+        <div class="row-head">
+          <h2>{r.title}</h2>
+          <p>{r.note}</p>
+        </div>
+        <div class="pair">
+          <div class="col-now"><DsPart part={r.part} theme="agitprop" /></div>
+          <div class="col-new"><DsPart part={r.part} theme="neighborly" /></div>
+        </div>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const KEY = 'ds-lab-mode';
+    const modes = ['now', 'new', 'both'];
+    const fromHash = location.hash.replace('#mode=', '');
+    let mode = modes.includes(fromHash) ? fromHash : localStorage.getItem(KEY) || 'both';
+    const apply = (m) => {
+      mode = m;
+      document.documentElement.dataset.dsMode = m;
+      localStorage.setItem(KEY, m);
+      document.querySelectorAll('.seg button').forEach((b) => {
+        b.setAttribute('aria-checked', String(b.dataset.mode === m));
+      });
+    };
+    apply(mode);
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.seg button');
+      if (b) apply(b.dataset.mode);
+    });
+    // Keyboard: 1 / 2 / 3, or T to flip between status quo and new.
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea')) return;
+      if (e.key === '1') apply('now');
+      if (e.key === '2') apply('new');
+      if (e.key === '3') apply('both');
+      if (e.key === 't' || e.key === 'T') apply(mode === 'now' ? 'new' : 'now');
+    });
+  })();
+</script>
+
+<style>
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--ground); border-bottom: 2px solid var(--ink);
+  }
+  .bar-inner {
+    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+    max-width: 1500px; margin: 0 auto; padding: 0.9rem 1.5rem 0.5rem;
+  }
+  .bar-kicker {
+    margin: 0; font-family: var(--font-mono); font-size: var(--text-step--1);
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2);
+  }
+  .bar-title { margin: 0; font-family: var(--font-display); font-size: var(--text-step-1); line-height: 1.1; }
+  .seg { display: inline-flex; border: 2px solid var(--ink); }
+  .seg button {
+    font-family: var(--font-mono); font-size: var(--text-step--1); background: var(--ground); color: var(--ink);
+    border: 0; border-left: 2px solid var(--ink); padding: 0.45rem 0.9rem; cursor: pointer;
+  }
+  .seg button:first-child { border-left: 0; }
+  .seg button[aria-checked='true'] { background: var(--ink); color: var(--ground); }
+  .jump {
+    display: flex; gap: 1rem; overflow-x: auto; max-width: 1500px; margin: 0 auto; padding: 0 1.5rem 0.6rem;
+    font-family: var(--font-mono); font-size: var(--text-step--1); white-space: nowrap;
+  }
+  .jump a { color: var(--ink-2); text-decoration: none; }
+  .jump a:hover { color: var(--accent); }
+
+  .ds { max-width: 1500px; margin: 0 auto; padding: 1.5rem 1.5rem 5rem; }
+  .row { margin-top: 2.5rem; scroll-margin-top: 7rem; }
+  .row-head { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: baseline; margin-bottom: 0.75rem; }
+  .row-head h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-step-2); }
+  .row-head p { margin: 0; color: var(--ink-2); font-size: var(--text-step--1); max-width: 80ch; }
+
+  .pair, .col-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .pair > div { border: 1px solid var(--ink-2); overflow: hidden; }
+  .col-heads p {
+    margin: 0; font-family: var(--font-mono); font-size: var(--text-step--1);
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2);
+  }
+
+  :global(html[data-ds-mode='now']) .col-new,
+  :global(html[data-ds-mode='new']) .col-now { display: none; }
+  :global(html[data-ds-mode='now']) .pair,
+  :global(html[data-ds-mode='new']) .pair,
+  :global(html[data-ds-mode='now']) .col-heads,
+  :global(html[data-ds-mode='new']) .col-heads { grid-template-columns: minmax(0, 820px); justify-content: center; }
+  :global(html[data-ds-mode='now']) .row-head,
+  :global(html[data-ds-mode='new']) .row-head { max-width: 820px; margin-left: auto; margin-right: auto; }
+
+  @media (max-width: 900px) {
+    .pair, .col-heads { grid-template-columns: 1fr; }
+    .col-heads { display: none; }
+    .pair > div::before {
+      display: block; padding: 0.3rem 0.75rem; font-family: var(--font-mono); font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); border-bottom: 1px solid var(--ink-2);
+    }
+    .pair > .col-now::before { content: 'Status quo'; }
+    .pair > .col-new::before { content: 'New'; }
+  }
+</style>

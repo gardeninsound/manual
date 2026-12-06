@@ -1,0 +1,432 @@
+---
+// One specimen cell for the design-system lab. Renders a single "part" in either
+// the status-quo look (agitprop) or the candidate look (neighborly). Colors and
+// fonts come only from theme tokens; the two looks differ in structure and CSS.
+import { getCollection, getEntry, render } from 'astro:content';
+import { buildToc, adjacent, groupBySection, type NavEntry } from '../../content/nav';
+import { cssVars } from '../../theme/cssVars';
+import { themeVars } from '../../theme/themes';
+import { ERAS, eraVars, eraLabel as labelFor } from '../../theme/eras';
+
+export type Part = 'type' | 'color' | 'hero' | 'contents' | 'page-head' | 'prose' | 'kit' | 'nav' | 'pagination';
+
+interface Props {
+  part: Part;
+  theme: 'agitprop' | 'neighborly';
+}
+const { part, theme } = Astro.props;
+const isNew = theme === 'neighborly';
+const base = import.meta.env.BASE_URL;
+
+const SAMPLE = 'keep-it-moving';
+const all = await getCollection('manual');
+const navEntries: NavEntry[] = all.map((e) => ({
+  slug: e.id,
+  title: e.data.title,
+  chapter: e.data.chapter,
+  section: e.data.section,
+  order: e.data.order,
+  status: e.data.status,
+}));
+const groups = groupBySection(navEntries);
+const { prev, next } = adjacent(buildToc(navEntries), SAMPLE);
+const sample = (await getEntry('manual', SAMPLE))!;
+const { Content } = await render(sample);
+const { title, chapter, type, summary, era } = sample.data;
+
+const eraLabel = (e: string) => labelFor(e as (typeof ERAS)[number]);
+// Status quo tints the whole page per era; the new look tints the accents only.
+const eraOverride = part === 'page-head' ? eraVars(era) : {};
+const eraForTheme = isNew
+  ? { '--accent': eraOverride['--accent'], '--accent-2': eraOverride['--accent-2'] }
+  : eraOverride;
+const style = cssVars({ ...themeVars(theme), ...(part === 'page-head' ? eraForTheme : {}) });
+---
+<div class:list={['cell', `t-${theme}`]} style={style}>
+  {part === 'type' && (
+    <div class="type">
+      <p class="kicker">{isNew ? 'Display · Bricolage Grotesque' : 'DISPLAY · ARCHIVO BLACK'}</p>
+      <p class="spec-display">Keep it moving</p>
+      <p class="kicker">{isNew ? 'Body · Figtree' : 'BODY · SPECTRAL'}</p>
+      <p class="spec-body">The gas-station wall on California Ave SW turned more than a hundred times in two years.</p>
+      <p class="kicker">{isNew ? 'Label · body font, bold, sentence case' : 'LABEL · SPACE MONO'}</p>
+      <p class="spec-label">{isNew ? 'The Practice' : 'THE PRACTICE · PRINCIPLE'}</p>
+      <div class="scale">
+        {[4, 3, 2, 1, 0, -1].map((s) => (
+          <p style={`font-size: var(--text-step-${s})`}><span>step {s}</span> Nothing is precious</p>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {part === 'color' && (
+    <div class="color">
+      <div class="swatches">
+        {['ground', 'ink', 'ink-2', 'accent', 'accent-2', isNew ? 'highlight' : 'stamp'].map((t) => (
+          <div class="sw"><span class="chip" style={`background: var(--${t})`}></span><code>--{t}</code></div>
+        ))}
+      </div>
+      <p class="kicker">{isNew ? 'Eras' : 'ERA PALETTES'}</p>
+      <div class="eras">
+        {ERAS.map((e) => (
+          <span class="era-chip" style={cssVars(eraVars(e))}>{isNew ? eraLabel(e) : e.toUpperCase()}</span>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {part === 'hero' && (
+    <div class="hero">
+      {isNew
+        ? <p class="kicker">A neighborhood field guide · West Seattle</p>
+        : <p class="formno">FORM 1-A · FILE NO. 0034 · WEST SEATTLE</p>}
+      {isNew
+        ? <h1>Manual for <span class="hl">Public Propaganda</span></h1>
+        : <h1>Manual for<br />Public Propaganda</h1>}
+      <p class="lede">A field guide to taking over a small corner of the world: how to make it better for everyone and keep it moving forward.</p>
+      {isNew && <a class="btn" href="#">Start reading →</a>}
+    </div>
+  )}
+
+  {part === 'contents' && (
+    <div class="contents">
+      {groups.map((g, gi) => (
+        <section class:list={['group', `g${gi}`]}>
+          <h2 class="section-head">{g.label}</h2>
+          <ol>
+            {g.entries.map((e) => (
+              <li class:list={{ 'is-draft': e.status === 'draft' }}>
+                <a href={`${base}${e.slug}/`}>
+                  {!isNew && <span class="ch">{e.chapter}</span>}
+                  <span class="ti">{e.title}</span>
+                  {e.status === 'draft' && <span class="soon">soon</span>}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  )}
+
+  {part === 'page-head' && (
+    <header class="page-head">
+      <p class="kicker">{isNew ? chapter : `${chapter} · ${type}`}</p>
+      <h1>{title}</h1>
+      {isNew && <p class="lede">{summary}</p>}
+      {isNew && era && <span class="era-badge">From the {eraLabel(era).toLowerCase()}</span>}
+      <div class="draft-row">
+        {isNew
+          ? <span class="sticker">Coming soon!</span>
+          : <span class="draft-stamp">Draft · being written</span>}
+        <span class="note">← how a draft page is marked</span>
+      </div>
+    </header>
+  )}
+
+  {part === 'prose' && (
+    <div class="prose"><Content /></div>
+  )}
+
+  {part === 'kit' && (
+    <div class="prose kit">
+      <h3>Old layers show through</h3>
+      <p>Posters from the early era got layered over with new posters. {isNew
+        ? <><mark>The stack is the record.</mark> </>
+        : <>The stack is the record. </>}
+        Read more in <a href="#">The Gas Station Mural</a>.</p>
+      <blockquote>Keep turning the wall. Put up a new poster. Paint over the one that's done its job.</blockquote>
+      <figure class="pq">
+        <blockquote>Nothing is precious. Everything is a foundation.</blockquote>
+      </figure>
+      <div class="buttons">
+        <button class="print-btn">{isNew ? 'Print it, post it' : 'Print this section'}</button>
+        {isNew
+          ? <span class="sticker small">Try this!</span>
+          : <span class="stamp">APPROVED</span>}
+      </div>
+    </div>
+  )}
+
+  {part === 'nav' && (
+    <nav class="toc">
+      <a class="masthead" href="#">Manual for<br />Public Propaganda</a>
+      {groups.map((g) => (
+        <div class="toc-group">
+          <p class="toc-label">{g.label}</p>
+          <ol>
+            {g.entries.map((e) => (
+              <li aria-current={e.slug === SAMPLE ? 'page' : undefined} class:list={{ 'is-draft': e.status === 'draft' }}>
+                <a href="#"><span>{e.title}</span>{e.status === 'draft' && <span class="soon">soon</span>}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </nav>
+  )}
+
+  {part === 'pagination' && (
+    <nav class="prevnext">
+      {prev && (
+        <a href="#" class="pn prev">
+          {isNew && <span class="dir">← Previous</span>}
+          <span class="pt">{isNew ? prev.title : `← ${prev.title}`}</span>
+        </a>
+      )}
+      {next && (
+        <a href="#" class="pn next">
+          {isNew && <span class="dir">Next up →</span>}
+          <span class="pt">{isNew ? next.title : `${next.title} →`}</span>
+        </a>
+      )}
+    </nav>
+  )}
+</div>
+
+<style>
+  /* ---------- shared cell ---------- */
+  .cell {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-step-0);
+    line-height: 1.6;
+    padding: 2rem;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .cell :global(*) { box-sizing: border-box; }
+  .cell p { margin: 0 0 0.75rem; }
+  .note { font-family: var(--font-body); font-size: var(--text-step--1); color: var(--ink-2); font-style: italic; }
+
+  /* =========================================================
+     STATUS QUO (agitprop) — mirrors the live site's styles
+     ========================================================= */
+  .t-agitprop .kicker,
+  .t-agitprop .formno,
+  .t-agitprop .spec-label,
+  .t-agitprop .section-head,
+  .t-agitprop .toc-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-step--1);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+  .t-agitprop .formno { color: var(--ink-2); letter-spacing: 0.12em; }
+  .t-agitprop .toc-label { color: var(--ink-2); }
+  .t-agitprop h1,
+  .t-agitprop .spec-display {
+    font-family: var(--font-display);
+    font-size: var(--text-step-4);
+    line-height: 0.95;
+    margin: 0.3rem 0 1.5rem;
+  }
+  .t-agitprop .hero h1 { color: var(--accent); line-height: 0.92; margin-bottom: 1rem; }
+  .t-agitprop .lede { font-size: var(--text-step-1); max-width: 48ch; }
+  .t-agitprop .scale p { font-family: var(--font-display); line-height: 1.1; margin: 0.2rem 0; }
+  .t-agitprop .scale span { font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-2); display: inline-block; width: 4rem; }
+
+  .t-agitprop .contents ol { list-style: none; padding: 0; margin: 0; }
+  .t-agitprop .contents li { border-top: 1px solid var(--ink-2); }
+  .t-agitprop .contents a { display: flex; gap: 1rem; align-items: baseline; padding: 0.9rem 0; color: var(--ink); text-decoration: none; }
+  .t-agitprop .contents .ch { font-family: var(--font-mono); font-size: var(--text-step--1); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); flex: 0 0 9rem; }
+  .t-agitprop .contents .ti { font-family: var(--font-display); font-size: var(--text-step-1); }
+  .t-agitprop .contents a:hover .ti { color: var(--accent); }
+  .t-agitprop .section-head { margin: 2rem 0 0.5rem; }
+  .t-agitprop .soon { margin-left: 0.5rem; font-family: var(--font-mono); font-size: var(--text-step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+
+  .t-agitprop .draft-row { display: flex; gap: 1rem; align-items: center; }
+  .t-agitprop .draft-stamp {
+    font-family: var(--font-mono); font-size: var(--text-step--1); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); padding: 0.1rem 0.5rem;
+  }
+  .t-agitprop .stamp {
+    display: inline-block; transform: rotate(-9deg); border: 2.5px solid var(--stamp); color: var(--stamp);
+    padding: 4px 9px; font-family: var(--font-mono); font-weight: 700; font-size: var(--text-step--1);
+    letter-spacing: 0.06em; opacity: var(--stamp-opacity); border-radius: 3px;
+  }
+
+  .t-agitprop .prose :global(h2) { font-family: var(--font-display); font-size: var(--text-step-3); line-height: 1.05; margin: 1.6em 0 0.4em; }
+  .t-agitprop .prose :global(h3) { font-family: var(--font-display); font-size: var(--text-step-1); margin: 0 0 0.3em; }
+  .t-agitprop .prose :global(p) { margin: 0 0 1em; max-width: 62ch; }
+  .t-agitprop .prose :global(a) { color: var(--accent-2); text-underline-offset: 2px; }
+  .t-agitprop .prose :global(blockquote) { border-left: 3px solid var(--accent); margin: 1.2em 0; padding-left: 1em; font-style: italic; color: var(--ink-2); }
+  .t-agitprop .pq { margin: 2rem 0; mix-blend-mode: var(--blend); }
+  .t-agitprop .pq blockquote { font-family: var(--font-display); font-size: var(--text-step-2); line-height: 1.05; color: var(--accent); border: 0; padding: 0; font-style: normal; margin: 0; }
+  .t-agitprop .buttons { display: flex; gap: 1.5rem; align-items: center; }
+  .t-agitprop .print-btn {
+    font-family: var(--font-mono); font-size: var(--text-step--1); letter-spacing: 0.08em; text-transform: uppercase;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink); padding: 0.5rem 0.9rem; cursor: pointer;
+  }
+  .t-agitprop .print-btn:hover { background: var(--ink); color: var(--ground); }
+
+  .t-agitprop .masthead { display: block; font-family: var(--font-display); font-size: var(--text-step-1); line-height: 0.95; color: var(--ink); text-decoration: none; margin-bottom: 1.25rem; }
+  .t-agitprop .toc { max-width: 220px; }
+  .t-agitprop .toc ol { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  .t-agitprop .toc li { margin: 0.25rem 0; font-family: var(--font-mono); font-size: var(--text-step--1); line-height: 1.5; }
+  .t-agitprop .toc a { color: var(--ink); text-decoration: none; }
+  .t-agitprop .toc li[aria-current='page'] a { color: var(--accent); font-weight: 700; }
+  .t-agitprop .toc li.is-draft a { color: var(--ink-2); }
+  .t-agitprop .toc .soon { font-size: 0.68em; margin-left: 0.4rem; }
+  .t-agitprop .toc-group { margin-bottom: 1.25rem; }
+
+  .t-agitprop .prevnext {
+    display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--ink-2);
+    padding-top: 1rem; font-family: var(--font-mono); font-size: var(--text-step--1);
+  }
+  .t-agitprop .prevnext a { color: var(--ink); text-decoration: none; }
+  .t-agitprop .prevnext a:hover { color: var(--accent); }
+
+  .t-agitprop .swatches, .t-neighborly .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .sw { display: flex; flex-direction: column; gap: 0.3rem; }
+  .sw code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-2); }
+  .chip { display: block; height: 3rem; border: 1px solid var(--ink-2); }
+  .eras { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .era-chip { background: var(--accent); color: var(--ground); padding: 0.3rem 0.6rem; font-size: var(--text-step--1); }
+  .t-agitprop .era-chip { font-family: var(--font-mono); letter-spacing: 0.1em; }
+
+  /* =========================================================
+     NEW (neighborly) — simpler, easier to read, more playful
+     ========================================================= */
+  .t-neighborly { line-height: 1.65; }
+  .t-neighborly .kicker,
+  .t-neighborly .spec-label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-step--1);
+    color: var(--accent-2);
+    margin-bottom: 0.4rem;
+  }
+  .t-neighborly h1,
+  .t-neighborly .spec-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-step-4);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+  }
+  .t-neighborly .lede { font-size: var(--text-step-1); color: var(--ink-2); max-width: 46ch; line-height: 1.45; }
+  .t-neighborly .hl,
+  .t-neighborly mark {
+    background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+    color: inherit;
+    padding: 0 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .t-neighborly .scale p { font-family: var(--font-display); font-weight: 700; line-height: 1.15; margin: 0.2rem 0; }
+  .t-neighborly .scale span { font-family: var(--font-body); font-weight: 400; font-size: 0.7rem; color: var(--ink-2); display: inline-block; width: 4rem; }
+  .t-neighborly .chip { border-radius: var(--radius); border: 2px solid var(--ink); }
+  .t-neighborly .era-chip { border-radius: 999px; font-weight: 700; padding: 0.3rem 0.8rem; }
+
+  .t-neighborly .btn {
+    display: inline-block; margin-top: 0.5rem; background: var(--accent); color: var(--ground);
+    font-family: var(--font-display); font-weight: 700; text-decoration: none;
+    padding: 0.6rem 1.2rem; border-radius: 999px; border: 2px solid var(--ink); box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .t-neighborly .btn:hover { transform: translate(-1px, -2px); }
+
+  /* contents → poster cards */
+  .t-neighborly .section-head { font-family: var(--font-display); font-weight: 800; font-size: var(--text-step-2); margin: 1.5rem 0 1rem; }
+  .t-neighborly .group:first-child .section-head { margin-top: 0; }
+  .t-neighborly .contents ol { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.1rem; }
+  .t-neighborly .contents li { --tilt: -1deg; }
+  .t-neighborly .contents li:nth-child(2n) { --tilt: 1.2deg; }
+  .t-neighborly .contents li:nth-child(3n) { --tilt: -0.4deg; }
+  .t-neighborly .contents a {
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.4rem;
+    min-height: 7rem; padding: 1.1rem 1rem 0.9rem; text-decoration: none; color: var(--ink);
+    background: var(--ground); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow);
+    transform: rotate(var(--tilt)); transition: transform 0.2s ease;
+  }
+  .t-neighborly .g0 a { border-top: 10px solid var(--accent-2); }
+  .t-neighborly .g1 a { border-top: 10px solid var(--accent); }
+  .t-neighborly .g2 a { border-top: 10px solid var(--highlight); }
+  .t-neighborly .contents a::before {
+    content: ''; position: absolute; top: -14px; left: 50%; width: 3.2rem; height: 1rem;
+    transform: translateX(-50%) rotate(-3deg); background: var(--highlight); opacity: 0.75;
+  }
+  .t-neighborly .contents a:hover { transform: rotate(0deg) translateY(-3px); }
+  .t-neighborly .contents .ti { font-family: var(--font-display); font-weight: 700; font-size: var(--text-step-1); line-height: 1.15; }
+  .t-neighborly .contents .is-draft a { border-style: dashed; box-shadow: none; color: var(--ink-2); }
+  .t-neighborly .soon {
+    align-self: flex-start; font-size: 0.72rem; font-weight: 700; background: var(--highlight); color: var(--ink);
+    padding: 0.05rem 0.5rem; border-radius: 999px;
+  }
+
+  /* page head */
+  .t-neighborly .era-badge {
+    display: inline-block; background: var(--accent); color: var(--ground); font-weight: 700;
+    font-size: var(--text-step--1); padding: 0.2rem 0.8rem; border-radius: 999px; margin-bottom: 1.25rem;
+  }
+  .t-neighborly .draft-row { display: flex; gap: 1rem; align-items: center; }
+  .t-neighborly .sticker {
+    display: inline-grid; place-items: center; width: 6.5rem; height: 6.5rem; border-radius: 50%;
+    background: var(--highlight); color: var(--ink); border: 2px solid var(--ink); box-shadow: var(--shadow);
+    font-family: var(--font-display); font-weight: 800; font-size: var(--text-step-0); line-height: 1.05;
+    text-align: center; padding: 0.5rem; transform: rotate(-8deg);
+  }
+  .t-neighborly .sticker.small { width: 5rem; height: 5rem; font-size: var(--text-step--1); transform: rotate(7deg); }
+
+  /* prose */
+  .t-neighborly .prose :global(h2) { font-family: var(--font-display); font-weight: 800; font-size: var(--text-step-3); line-height: 1.1; margin: 1.6em 0 0.4em; }
+  .t-neighborly .prose :global(h3) { font-family: var(--font-display); font-weight: 700; font-size: var(--text-step-2); line-height: 1.15; margin: 0 0 0.4em; }
+  .t-neighborly .prose :global(p) { margin: 0 0 1.1em; max-width: 62ch; }
+  .t-neighborly .prose :global(a) {
+    color: var(--ink); text-decoration: underline wavy var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px;
+  }
+  .t-neighborly .prose :global(a:hover) { background: var(--highlight); }
+  .t-neighborly .prose :global(blockquote) {
+    margin: 1.4em 0; padding: 1rem 1.25rem; border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--ground); box-shadow: var(--shadow); font-style: normal;
+  }
+  .t-neighborly .pq { margin: 2rem 0; }
+  .t-neighborly .pq blockquote {
+    border: 0; box-shadow: none; padding: 0; background: none;
+    font-family: var(--font-display); font-weight: 800; font-size: var(--text-step-3); line-height: 1.1; letter-spacing: -0.01em;
+  }
+  .t-neighborly .buttons { display: flex; gap: 1.5rem; align-items: center; }
+  .t-neighborly .print-btn {
+    font-family: var(--font-display); font-weight: 700; font-size: var(--text-step-0);
+    background: var(--ink); color: var(--ground); border: 2px solid var(--ink); border-radius: 999px;
+    padding: 0.55rem 1.2rem; cursor: pointer; transition: transform 0.15s ease;
+  }
+  .t-neighborly .print-btn:hover { transform: rotate(-2deg) scale(1.03); }
+
+  /* nav */
+  .t-neighborly .toc { max-width: 240px; }
+  .t-neighborly .masthead {
+    display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--text-step-1);
+    line-height: 1.05; color: var(--ink); text-decoration: none; margin-bottom: 1.5rem;
+  }
+  .t-neighborly .toc-label { font-weight: 700; font-size: var(--text-step--1); color: var(--ink-2); margin: 0 0 0.3rem; }
+  .t-neighborly .toc ol { list-style: none; padding: 0; margin: 0; }
+  .t-neighborly .toc li { margin: 0.1rem 0; font-size: var(--text-step-0); line-height: 1.35; }
+  .t-neighborly .toc a { display: flex; align-items: center; gap: 0.4rem; color: var(--ink); text-decoration: none; padding: 0.3rem 0.65rem; margin-left: -0.65rem; border-radius: 999px; }
+  .t-neighborly .toc a:hover { background: var(--highlight); }
+  .t-neighborly .toc li[aria-current='page'] a { background: var(--accent); color: var(--ground); font-weight: 700; }
+  .t-neighborly .toc li.is-draft a { color: var(--ink-2); }
+  .t-neighborly .toc-group { margin-bottom: 1.4rem; }
+
+  /* pagination → big buttons */
+  .t-neighborly .prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .t-neighborly .pn {
+    display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.2rem; text-decoration: none; color: var(--ink);
+    border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--ground);
+    transition: transform 0.15s ease;
+  }
+  .t-neighborly .pn.next { grid-column: 2; text-align: right; background: var(--highlight); }
+  .t-neighborly .pn:hover { transform: translateY(-3px); }
+  .t-neighborly .dir { font-weight: 700; font-size: var(--text-step--1); color: var(--ink-2); }
+  .t-neighborly .pn.next .dir { color: var(--ink); }
+  .t-neighborly .pt { font-family: var(--font-display); font-weight: 700; font-size: var(--text-step-1); line-height: 1.15; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-neighborly :global(*) { transition: none !important; }
+    .t-neighborly .contents a:hover, .t-neighborly .pn:hover, .t-neighborly .btn:hover, .t-neighborly .print-btn:hover { transform: rotate(var(--tilt, 0deg)); }
+  }
+</style>

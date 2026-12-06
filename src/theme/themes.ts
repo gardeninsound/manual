@@ -1,4 +1,4 @@
-export type ThemeName = 'agitprop' | 'defaced';
+export type ThemeName = 'agitprop' | 'defaced' | 'neighborly';
 
 export interface ThemeTokens {
   ground: string;
@@ -14,14 +14,19 @@ export interface ThemeTokens {
   blend: 'normal' | 'multiply';
   radius: string;
   stampOpacity: string;
+  highlight: string;
+  shadow: string;
 }
 
 const DISPLAY = "'Archivo Black', system-ui, sans-serif";
 const BODY = "'Spectral', Georgia, serif";
 const MONO = "'Space Mono', ui-monospace, monospace";
+// Neighborly faces: friendly display + an easy-reading body with plain zeros.
+const FRIENDLY_DISPLAY = "'Bricolage Grotesque Variable', system-ui, sans-serif";
+const FRIENDLY_BODY = "'Figtree Variable', system-ui, sans-serif";
 
 export const themes: Record<ThemeName, ThemeTokens> = {
-  // v1 default: high-contrast agitprop ("official document being defaced")
+  // v1 look (kept for /lab/design-system/): high-contrast agitprop ("official document being defaced")
   agitprop: {
     ground: '#f4efe6',
     ink: '#111111',
@@ -36,6 +41,8 @@ export const themes: Record<ThemeName, ThemeTokens> = {
     blend: 'multiply',
     radius: '0px',
     stampOpacity: '0.85',
+    highlight: 'transparent',
+    shadow: 'none',
   },
   // Alternate preset proving swappability: manila "defaced document".
   defaced: {
@@ -52,10 +59,30 @@ export const themes: Record<ThemeName, ThemeTokens> = {
     blend: 'multiply',
     radius: '0px',
     stampOpacity: '0.85',
+    highlight: 'transparent',
+    shadow: 'none',
+  },
+  // Default: simpler, easier to read, more playful. Posters and stickers, not forms.
+  neighborly: {
+    ground: '#fbf7ef',
+    ink: '#1f1c18',
+    ink2: '#6b645a',
+    accent: '#ff5a36',
+    accent2: '#2756c5',
+    stamp: '#ff5a36',
+    fontDisplay: FRIENDLY_DISPLAY,
+    fontBody: FRIENDLY_BODY,
+    fontMono: MONO,
+    paperTexture: '0',
+    blend: 'normal',
+    radius: '14px',
+    stampOpacity: '1',
+    highlight: '#ffd84d',
+    shadow: '3px 4px 0 #1f1c18',
   },
 };
 
-export const DEFAULT_THEME: ThemeName = 'agitprop';
+export const DEFAULT_THEME: ThemeName = 'neighborly';
 
 /** Map a theme's tokens to CSS custom properties. */
 export function themeVars(name: ThemeName): Record<string, string> {
@@ -74,5 +101,7 @@ export function themeVars(name: ThemeName): Record<string, string> {
     '--blend': t.blend,
     '--radius': t.radius,
     '--stamp-opacity': t.stampOpacity,
+    '--highlight': t.highlight,
+    '--shadow': t.shadow,
   };
 }

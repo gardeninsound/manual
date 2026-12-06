@@ -40,35 +40,43 @@ const groups = groupBySection(navEntries);
   .masthead {
     display: block;
     font-family: var(--font-display);
+    font-weight: 800;
     font-size: var(--text-step-1);
-    line-height: 0.95;
+    line-height: 1.05;
     color: var(--ink);
     text-decoration: none;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
   }
   .masthead:hover { color: var(--accent); }
   .toc-label {
-    font-family: var(--font-mono);
+    font-weight: 700;
     font-size: var(--text-step--1);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
     color: var(--ink-2);
+    margin: 0 0 0.3rem;
   }
-  .toc ol { list-style: none; padding: 0; margin: 0.5rem 0 0; }
-  .toc li { margin: 0.25rem 0; font-family: var(--font-mono); font-size: var(--text-step--1); }
-  .toc a { color: var(--ink); text-decoration: none; }
-  .toc a:hover { color: var(--accent); }
-  .toc li[aria-current='page'] a { color: var(--accent); font-weight: 700; }
-  .toc-group { margin-bottom: 1.25rem; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc li { margin: 0.1rem 0; font-size: var(--text-step--1); line-height: 1.35; }
+  .toc a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.3rem 0.65rem;
+    margin-left: -0.65rem;
+    border-radius: 999px;
+  }
+  .toc a:hover { background: var(--highlight); }
+  .toc-group { margin-bottom: 1.4rem; }
   .toc li.is-draft a { color: var(--ink-2); }
+  .toc li[aria-current='page'] a { background: var(--accent); color: var(--ground); font-weight: 700; }
   .soon {
-    display: inline-block;
-    margin-left: 0.4rem;
-    font-size: 0.68em;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    white-space: nowrap;
-    vertical-align: 0.08em;
+    flex: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: var(--highlight);
+    color: var(--ink);
+    padding: 0 0.45rem;
+    border-radius: 999px;
   }
 </style>
