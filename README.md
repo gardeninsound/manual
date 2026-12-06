@@ -10,7 +10,7 @@ GitHub Pages. Design: `docs/superpowers/specs/`. Plans: `docs/superpowers/plans/
 ## Develop
 ```bash
 npm install
-npm run dev      # http://localhost:4321/bearisland-manual/
+npm run dev      # http://localhost:4321/
 npm test         # unit tests (pure logic)
 npm run check    # astro check + tsc --noEmit
 npm run build    # static build to dist/
@@ -37,6 +37,8 @@ All look-and-feel lives in `src/theme/` (`themes.ts`, `eras.ts`). Change the loo
 by editing tokens — never hardcode color/font in components.
 
 ## Deploy
-Push to `main` → GitHub Pages via `.github/workflows/deploy.yml`. `base` in
-`astro.config.mjs` must match the repo name (`/bearisland-manual/`). Enable Pages
-with Source = "GitHub Actions".
+Push to `main` → GitHub Pages via `.github/workflows/deploy.yml`, served at
+https://manual.gardeninsound.org. The custom domain is set in the repo's Pages
+settings (Source = "GitHub Actions"), with a DNS CNAME record `manual` →
+`gardeninsound.github.io`. Because the site lives at the domain root, `base` in
+`astro.config.mjs` is `/`.

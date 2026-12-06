@@ -42,7 +42,7 @@ _(A `resources` section may be added later.)_
 | Typst + pandoc | zine PDF export |
 
 ```bash
-npm run dev      # http://localhost:4321/bearisland-manual/
+npm run dev      # http://localhost:4321/
 npm test         # unit tests
 npm run check    # astro check + tsc --noEmit (expect 0 errors)
 npm run build    # static build to dist/
@@ -214,7 +214,7 @@ red-green-commit (TDD) for any new pure-logic helpers.
 
 - **Author:** `vlandham`
 - **Branch:** feature branch → PR → merge to `main`
-- **Deploy:** push to `main` triggers GitHub Pages via `.github/workflows/deploy.yml`
+- **Deploy:** push to `main` triggers GitHub Pages via `.github/workflows/deploy.yml` → https://manual.gardeninsound.org
 - **Commit trailer:** every commit message ends with:
   ```
   Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

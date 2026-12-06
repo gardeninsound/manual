@@ -4,8 +4,8 @@ import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://vallandingham.me',
-  base: '/bearisland-manual/',
+  site: 'https://manual.gardeninsound.org',
+  base: '/',
   integrations: [react(), mdx()],
   vite: { plugins: [tailwindcss()] },
 });
